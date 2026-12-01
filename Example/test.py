@@ -74,7 +74,7 @@ def test():
 	if "UEB" not in braille_codes or "Nemeth" not in braille_codes:
 		sys.exit(f"Supported languages does not include 'UEB' and/or 'Nemeth': {braille_codes}")
 	speech = getSpeech()
-	if speech != "1 over  cap x":
+	if speech != "1 over cap x":
 		sys.exit(f"MathML: {mathml}\nSpeech: '{speech}'")
 	braille = getBraille()
 	if braille != "⠹⠂⠌⠠⠭⠼":
