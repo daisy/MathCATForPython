@@ -590,3 +590,27 @@ jobs:
           libmathcat_py-64-3.13-linux.zip
           Rules.zip
           Rules-minimized.zip
+    # The action above generates the release body from the commit log and has no input for notes.
+    # If this branch has release notes (RELEASE_NOTES-<version>.md), put them at the top of the body.
+    # When there are several (e.g. a beta's notes carried into an rc), use the highest version.
+    - name: Add release notes to the release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        RELEASE_TAG: ${{ steps.set-release-tag.outputs.tag }}
+      shell: bash
+      run: |
+        shopt -s nullglob
+        notes_file=$(printf '%s\n' RELEASE_NOTES-*.md | grep -v '[*]' | sort -V | tail -n1 || true)
+        if [ -z "$notes_file" ] || [ ! -f "$notes_file" ]; then
+          echo "No RELEASE_NOTES-*.md found; leaving the generated release body as is"
+          exit 0
+        fi
+        echo "Adding release notes from $notes_file to release $RELEASE_TAG"
+        existing=$(gh release view "$RELEASE_TAG" --json body --jq .body)
+        {
+          cat "$notes_file"
+          if [ -n "$existing" ]; then
+            printf '\n\n---\n\n## Commits in this build\n\n%s\n' "$existing"
+          fi
+        } > release-body.md
+        gh release edit "$RELEASE_TAG" --notes-file release-body.md
