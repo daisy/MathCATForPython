@@ -307,6 +307,15 @@ jobs:
 
   build-addon:
     name: build-addon
+    # l10n only runs on main, which makes a plain `needs` skip this job (and so the pre-release)
+    # on every other branch. Allow a skipped l10n, but only build the addon (and so publish a
+    # pre-release) for main and for beta-*/rc-* branches that mirror MathCAT's beta and rc builds.
+    if: >
+      !cancelled() && !failure() &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/heads/beta-') ||
+      startsWith(github.ref, 'refs/heads/rc-'))
     continue-on-error: false
     needs: [l10n, zip-rules, rust-32, rust-64]
     runs-on: ubuntu-latest
