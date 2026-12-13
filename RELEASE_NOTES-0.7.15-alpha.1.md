@@ -50,11 +50,20 @@ up here once they are merged into `main`.
 - A typo in the Swedish rules that caused a panic was fixed (#1040).
 - Translation status tags: `!t` (unverified) and `!T` (verified) can be used in
   `definitions.yaml` (#1133, #1148, #1149).
-- Navigation: zooming into a table row in Simple mode goes to its first cell (#1193).
-- Elementary math: two small speech/navigation bugs fixed (#1197); tests use `,` as the
-  decimal point for decimal-comma languages (#1221).
-- Chemistry: a script's base is scored once, and each table is scanned once, so nested
-  bases and tables no longer take exponential time (#1209, #1211).
+- Navigation: in Simple mode, zooming into a table row went to the cell, so the column
+  was spoken twice ("column 1; column 1; a sub 1"). It now goes to what is in the first
+  cell, as Enhanced mode does ("column 1; a sub 1"); zooming out still goes to the row
+  (#1193).
+- Elementary math: reading a blank cell written as `mtext`/`mspace` said its column
+  twice; and the repeating-decimal dots rule had an and/or precedence bug, so any stack
+  whose first row started and ended with "." could match. A single `<mo>.</mo>` now
+  counts as one dot (#1197). Elementary math tests use `,` as the decimal point for
+  decimal-comma languages (#1221).
+- Chemistry recognition: a script's base was scored twice at every level, and a nested
+  table was rescanned every time something containing it was scored. Deep towers like
+  `((x^2)^2)^2...` or nested tables with chemical elements took exponential time (about
+  11 s for 10 levels of tables). Each is now scored or scanned once (#1209, #1211, fix
+  suggested by @opetron in #1206).
 
 ## Languages
 
@@ -109,10 +118,15 @@ up here once they are merged into `main`.
 - CI: a check that fails when committed `*.rs` / `*.yaml` use CRLF (#1143); pre-release
   builds for `beta-*` and `rc-*` branches (#1152).
 - Docs and community: explainer video and translator credits in the README, GitHub issue
-  templates, `AGENTS.md` updates, and a list of the braille sources used to check
-  MathCAT's braille (#1173). The Codigo matematico unificado para Iberoamerica PDFs were
-  removed from `BrailleDocs` (#1242).
+  templates, `AGENTS.md` updates, and a list, by braille code, of the specs and guides
+  whose examples were used to decide whether MathCAT's braille is correct (#1173). The
+  Codigo matematico unificado para Iberoamerica PDFs were removed from `BrailleDocs`
+  (#1242).
 - CI: the Rust workflow ignores docs-only changes (#1174).
+- Versioning: `main` is now `0.7.15-alpha.1`. The 0.7.9 line was split off as
+  `beta-0.7.9`; the jump to 0.7.15 leaves room for numeric-only bumps of the beta/rc line,
+  because the NVDA add-ons built downstream cannot use beta/rc version suffixes (#1153).
+- `audit-translations` reads an empty mapping as an empty set, as MathCAT does (#1189).
 
 ## API notes for the wrappers
 
