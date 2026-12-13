@@ -9,9 +9,10 @@
 > linked below are the source of truth.
 
 This branch builds against the MathCAT branch of the same name (`beta-0.7.9`, MathCAT
-version `0.7.9-beta.1`). The notes below describe MathCAT itself. Only the PRs merged
-to MathCAT's `main` branch are covered (including the language branches that were
-merged into it); work that is still on side branches is not in this beta.
+version `0.7.9-beta.1`). The notes below describe MathCAT itself. They cover the PRs
+merged to MathCAT's `main` branch before the beta was cut (including the language
+branches that were merged into it) and the later fixes that went into the beta branch
+itself (up to #1251). Work that is still on side branches is not in this beta.
 
 ## Highlights
 
@@ -31,6 +32,12 @@ merged into it); work that is still on side branches is not in this beta.
   `Rules/Languages/en/SharedRules/calculus.yaml`.
 - **TTS option removed:** the `tts` feature and the speech option of `mathml2text`
   were removed (the `natural-tts` crate pulled in an old `rustls` with a security issue).
+- **Braille:** a large round of Nemeth, UEB, CMU and LaTeX braille fixes (styled and
+  script letters, bold, arrows, abbreviation spacing, units) -- see the Braille section.
+- **Robustness:** the size of the speech and the intent tree is now limited so that
+  pathological input can't take exponential time, and two exponential-time cases in
+  chemistry recognition were fixed (#1215, #1210, #1212).
+- **Japanese verification:** most remaining `ja` entries were checked and marked verified.
 
 ## Speech and navigation
 
@@ -49,6 +56,20 @@ merged into it); work that is still on side branches is not in this beta.
 - A typo in the Swedish rules that caused a panic was fixed (#1040).
 - Translation status tags: `!t` (unverified) and `!T` (verified) can be used in
   `definitions.yaml` (#1133, #1148, #1149).
+- Speech: no "times" before a unit that follows brackets, and the chemistry intent is
+  put on the child of `math` (#1248). One pair of multiscripts no longer says "none"
+  (#1142), and a Roman numeral oxidation state with a subscript is handled (#1249).
+- `f^{-1}(x)` is read as an inverse function for any function name, not only trig
+  names (#1216). `(g/f)(x)` and `(fg)(x)` are read as a function applied to `x` (#1188).
+- Languages can define optional word contractions (Spanish "de el" becomes "del") (#1170).
+- The table overview counts rows and columns from the `mtable` itself (#1164), and a row
+  label is not counted as a column (#1207).
+- Navigation: zooming into a table row in Simple mode goes to its first cell (#1192);
+  navigation skips what says nothing (silent intents and invisible operators) (#1203);
+  `ToggleSpeakMode` switches back on with the second press (#1234).
+- Elementary math: two small speech/navigation bugs fixed (#1198).
+- Safety limits: speech and intent tree size is capped (#1215); chemistry scoring of a
+  script's base and of nested tables no longer takes exponential time (#1210, #1212).
 
 ## Languages
 
@@ -65,7 +86,21 @@ merged into it); work that is still on side branches is not in this beta.
   #1007, #1009, #1021, #1022, #1024, #1025, #1081, #1082, #1085, #1086, #1136, #1146):
   speech and navigation updates, new units/currencies, ordinals, chemistry,
   translation review.
-- **Hungarian** (#894, #944): `unicode-full.yaml` cleanup and table rule updates.
+- **Hungarian** (#894, #944, #1199): `unicode-full.yaml` cleanup, table rule updates,
+  and elementary math test updates.
+- **Japanese, continued** (#1155, #1183-#1185, #1190, #1191, #1200, #1201, #1214, #1225,
+  #1241, #1243, #1246): elementary math speech and navigation words checked; derivatives,
+  partial derivatives and integrals; Roman numeral characters read by value; many
+  `unicode.yaml`, `unicode-full.yaml`, ClearSpeak and general entries marked verified;
+  crossed-out `menclose`, compound bases of `munder`/`mover`, the Planck constant,
+  and a few compatibility characters.
+- **Spanish, continued** (#1159, #1160, #1170, #1178-#1180, #1186, #1187, #1207, #1229,
+  #1237, #1238, #1250): dates and times, calculus rules, partitives in -avo, the angle
+  sign, decimals like `01`, parentheses in `(fg)(x)`, `$` as peso, singular units and
+  currencies without a number, function names from the CMU, and cleanup of odd
+  operator names.
+- **Norwegian Bokmal, Vietnamese and other translations:** `nb` update (#1222);
+  Vietnamese units after a number (#1218); translation syncs (#1156, #1245).
 
 ## Braille
 
@@ -73,6 +108,22 @@ merged into it); work that is still on side branches is not in this beta.
   fixed (#1095).
 - Swedish braille cleanups (#1134); Finnish and other braille-parser work is not in
   this beta.
+- Nemeth: styled Greek, Russian letters, Fraktur digits and math-italic letters (#1228);
+  boldface minus, double bars and arrows (#1236); abbreviation spacing, bold only for
+  listed signs, arrows and undefined characters (#1240); fixes found while checking
+  matrix examples.
+- UEB: script letters, styled nabla, theta and kappa, and a leaked character (#1230);
+  grade 1 indicators placed per GTM 1.7.5(b)/(c).
+- CMU: blank between an amount and its unit (#1181); `U+2223`, `U+2220` and `U+2103`
+  (#1177); ordinals, the "tends to" arrow, bold and Fraktur prefixes (#1229); a unit
+  after a power of ten (#1219).
+- Script letters fixed in Vietnamese, French, CMU, Russian and Swedish braille (#1235).
+- Italic `h` (`U+210E`) is read as `h`, like the other italic letters, in braille
+  (#1176) and in speech (#1226, instead of the Planck constant).
+- LaTeX braille keeps `_` and `^` on single-character `mmultiscripts` scripts (#1247).
+- Equilibrium arrows: correct Unicode mappings, and MathJax private-use arrows become
+  real arrows (#1251).
+- ASCIIMath: a non-breaking space now gives `10\ 000`, not `10\000` (#1227).
 
 ## Canonicalization and parsing fixes
 
@@ -88,7 +139,12 @@ merged into it); work that is still on side branches is not in this beta.
 - Chemistry: crashes in `has_numerical_prescripts` fixed (#1071).
 - `empty` `ot:`/`OT:` and optional-indicator handling in `is_repetitive` (#1034).
 - `include-zip` only matches direct children when looking for shim files (#1079).
-
+- A space between `arc` and a trig name is merged (#1167). A prime with an author
+  intent is no longer turned into a superscript (#1169). A `:` in a time with
+  `intent=':time'` is kept and not read as a ratio (#1171). A function name like `mcd`,
+  or a lower-case name before `(`, is not a Roman numeral (#1239).
+- A unit after a power of ten (scientific notation) is inferred (#1219).
+- Chemistry: the state `(ac)` (aqueous in Spanish and Portuguese) is recognized (#1166).
 ## Code health, tooling and CI
 
 - Many internal refactors and simplifications of `speech.rs`, `definitions.rs`, YAML
