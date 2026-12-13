@@ -9,9 +9,10 @@
 > linked below are the source of truth.
 
 This branch builds against the MathCAT branch of the same name (`beta-0.7.9`, MathCAT
-version `0.7.9-beta.1`). The notes below describe MathCAT itself. Only the PRs merged
-to MathCAT's `main` branch are covered (including the language branches that were
-merged into it); work that is still on side branches is not in this beta.
+version `0.7.9-beta.1`). The notes below describe MathCAT itself. They cover the PRs
+merged to MathCAT's `main` branch before the beta was cut (including the language
+branches that were merged into it) and the later fixes that went into the beta branch
+itself (up to #1251). Work that is still on side branches is not in this beta.
 
 ## Highlights
 
@@ -31,6 +32,18 @@ merged into it); work that is still on side branches is not in this beta.
   `Rules/Languages/en/SharedRules/calculus.yaml`.
 - **TTS option removed:** the `tts` feature and the speech option of `mathml2text`
   were removed (the `natural-tts` crate pulled in an old `rustls` with a security issue).
+- **Braille:** a large round of Nemeth, UEB, CMU, Vietnamese, French, Russian, Swedish
+  and LaTeX braille fixes. Script and styled letters, bold signs, arrows and units were
+  often wrong (extra or missing indicators, hex codes instead of letters) -- see the
+  Braille section.
+- **Robustness:** deeply nested input could make `set_mathml` take exponential time.
+  The size of the speech and of the intent tree is now limited relative to the size of
+  the MathML (going over a limit is an error), and two exponential-time cases in
+  chemistry recognition were fixed (#1215, #1210, #1212).
+- **Japanese verification:** most remaining `ja` entries were checked and marked
+  verified, and a few readings were corrected (Roman numerals, crossed-out `x`).
+- **Norwegian Bokmal:** a large update bringing `nb` in line with English (intents,
+  units and currencies, matrices, calculus, navigation tests) (#1222).
 
 ## Speech and navigation
 
@@ -49,6 +62,50 @@ merged into it); work that is still on side branches is not in this beta.
 - A typo in the Swedish rules that caused a panic was fixed (#1040).
 - Translation status tags: `!t` (unverified) and `!T` (verified) can be used in
   `definitions.yaml` (#1133, #1148, #1149).
+- Units: "(1.2 ± 0.1) m" was spoken "...close paren; times metres". The invisible-times
+  rule no longer says "times" when the next element is a unit; changed in the
+  SimpleSpeak and ClearSpeak rules of every language that has the rule (#1248).
+- `mmultiscripts` with one pair of scripts before or after the base no longer speaks the
+  empty script: "x pre sub 2", not "x pre sub 2 and pre super none". With more than one
+  pair "none" is kept so you can tell which place each script is in. Changed in the 14
+  languages that said "none"; the changed words are marked unverified, and two Polish
+  tests are marked "Needs review" (#1142, #1249).
+- Inverse functions: `f^{-1}(x)` is read as an inverse function for any function name,
+  not only trig names. "arc" is said only for trig names (so ClearSpeak no longer says
+  "arc f" in 12 languages), and `log^{-1}(x)` is no longer "arc the log of x". Chinese
+  (traditional) reads `f^{-1}(x)` as "f 的反函數", marked unverified (#1216).
+- `(g/f)(x)` and `(fg)(x)` are read as a function applied to `x` (#1188).
+- Languages can define an optional `Contractions` map in `definitions.yaml` to join
+  words after speech is generated (Spanish "de el" becomes "del"); documented (#1170).
+- The table overview counts rows and columns from the `mtable` itself (#1164); Spanish
+  no longer counts a row label as a column (#1207).
+- Navigation: in Simple mode, zooming into a table row went to the cell, so the column
+  was spoken twice ("column 1; column 1; a sub 1"). It now goes to what is in the first
+  cell, as Enhanced mode does ("column 1; a sub 1"); zooming out still goes to the row
+  (#1192).
+- Navigation: things that say nothing (invisible operators, silent intents, mrows made
+  only of those) are skipped when zooming in and when moving left or right. If nothing
+  inside says anything, zoom does not move ("zoomed in all of the way"); "cannot move
+  right; end of math" is said at the real edge; MoveStart/MoveEnd do not move when
+  everything is silent (#1203, builds on #1163).
+- Navigation: `ToggleSpeakMode` switches speech back on with the second press (#1234).
+- Elementary math: reading a blank cell written as `mtext`/`mspace` said its column
+  twice; and the repeating-decimal dots rule had an and/or precedence bug, so any stack
+  whose first row started and ended with "." could match. A single `<mo>.</mo>` now
+  counts as one dot (#1198).
+- Speed and safety: some input made the output grow exponentially with nesting, e.g.
+  ClearSpeak says each interval endpoint twice (#1213) and an intent that uses an
+  argument twice copies it. Speech (or braille) output is now limited to 5 bytes per
+  byte of MathML (at least 10,000 bytes) and the intent tree to 2 nodes per byte (at
+  least 1,000 nodes). Going past a limit is an error. In the tests, the output is at most
+  about 1.5 bytes and 0.4 nodes per byte for expressions of 500 bytes or more (#1215).
+- Chemistry recognition: a script's base was scored twice at every level, and a nested
+  table was rescanned every time something containing it was scored. Deep towers like
+  `((x^2)^2)^2...` or nested tables with chemical elements took exponential time (about
+  11 s for 10 levels of tables). Each is now scored or scanned once (#1210, #1212, fix
+  suggested by @opetron in #1206).
+- Chemistry: the chemistry intent is also found on the one child of `math`, not only on
+  `math` itself (#1248).
 
 ## Languages
 
@@ -65,7 +122,61 @@ merged into it); work that is still on side branches is not in this beta.
   #1007, #1009, #1021, #1022, #1024, #1025, #1081, #1082, #1085, #1086, #1136, #1146):
   speech and navigation updates, new units/currencies, ordinals, chemistry,
   translation review.
-- **Hungarian** (#894, #944): `unicode-full.yaml` cleanup and table rule updates.
+- **Hungarian** (#894, #944, #1156, #1199, #1245): `unicode-full.yaml` cleanup and table
+  rule updates; a sync of the latest translation work (elementary math, calculus rules
+  and tests, ClearSpeak/SimpleSpeak changes such as ordinalized negative exponents,
+  fixes to units such as coulomb); then another sync with the English rule changes
+  (fixing auditor warnings) with W3C intent and chemistry tests.
+- **Japanese, continued** (#1155, #1183-#1185, #1190, #1191, #1200, #1201, #1214, #1225,
+  #1241, #1243, #1246):
+  - Elementary math: the column is said before the digits ("百の位 の 4"), so carries and
+    long-division steps use the `DigitInColumn`/`CarryInColumn` phrases; small digits above
+    a column are 補助数字 for both carries and borrows. Words Open JTalk misread were
+    changed (わる数, 循環節, 中央揃え/左揃え). The `ja` elementary math tests are updated
+    and no longer marked NOT VERIFIED; tests from English were added.
+  - Derivatives, partial derivatives and integrals are spoken (catching up with #938).
+  - The Roman numeral characters U+2160-217F were read letter by letter (Ⅳ as "アイ ブイ",
+    indistinguishable from the variables); they now say ローマ数字の 4 and so on.
+  - A crossed-out `x` (both diagonal strikes in `menclose`) was read "x, 取り消し線,
+    囲み x"; it is now バツじるし.
+  - A compound base of `munder`/`mover` says 式, not 数量. The parentheses of `(fg)(x)`
+    are spoken (catching up with #1188). The planck-constant intent says プランク定数.
+    ㏍ is ケーケー and ㍺ is 国際単位.
+  - Verification only, with no change in speech: MathType private-use letters, the
+    compatibility forms at the end of `unicode-full.yaml`, black circled letters, and the
+    `spell:` to `SPELL:` marking in `unicode.yaml`, `unicode-full.yaml`,
+    `ClearSpeak_Rules.yaml` and `general.yaml`. The one change there is that the
+    fullwidth vertical line now says 条件は for "given", like the ASCII one.
+- **Spanish, continued** (#1159, #1160, #1170, #1178-#1180, #1186, #1187, #1207, #1229,
+  #1237, #1238, #1239, #1250):
+  - `:date` and `:time` written as an `mrow`, and dates with ".", are read; calculus
+    rules from #938 (Leibniz, operator and partial derivatives, W3C intents, blank,
+    invisible operator and repeating-decimal intents) moved to `calculus.yaml`.
+  - Units with no number are singular and only the first unit of a product is plural;
+    squared and cubed units use SI names ("metro cuadrado", "metro cúbico"); a currency
+    with no amount is singular; ㎨ and ㎯ say "por segundo cuadrado"; `fm` is
+    femtómetro. `$` is peso (#1229).
+  - ClearSpeak ordinal fractions use partitives in -avo up to 1/99 (RAE).
+  - A decimal part like `01` keeps its zero (`mn` is compared with '1' as text), and
+    `01/3` is plural.
+  - ∡ is read "medida del ángulo"; the parentheses in `(fg)(x)` are spoken; "de el"
+    becomes "del"; function names from the CMU (argumento, rotacional, divergencia,
+    gradiente, imagen, determinante, rango) are in `SpokenFunctionNames`, with
+    "pertenecientes a" in sets; MCD and MCM in capitals read like mcd and mcm; odd
+    operator names in `unicode.yaml` and `unicode-full.yaml` were fixed; new tests.
+  - The temporary arc-trig rules were removed now that #1167 fixes the cause.
+- **Norwegian Bokmal** (#1222): a large update. Units: `·` and `⋅` are silent between
+  units, `/` is "per" in unit quotients, "Wh" is a unit, currency amounts followed by
+  units work ("5 euro per liter"), and units without a number are singular. Intents: the
+  same intent mapping as English (with "normen til" for function application) and
+  tests. Matrices and tables: spoken column ("skilletegn") and row ("rad-skille")
+  separators, `array` handled. `⊥` (U+22A5) says "bunn" in LiteralSpeak, otherwise both it
+  and `⟂` say "vinkelrett på". Calculus shared rules (integrals, derivatives, partial
+  derivatives, laplacian), repeating decimals, a `definitions.rs` test, navigation tests
+  for systems of equations, and unicode definitions reorganized between `unicode.yaml` and
+  `unicode-full.yaml`.
+- **Vietnamese:** `DefinitionValue` now reads an empty dictionary as an empty map, which
+  fixes units after a number in Vietnamese (#1218; the commit has no further detail).
 
 ## Braille
 
@@ -73,6 +184,66 @@ merged into it); work that is still on side branches is not in this beta.
   fixed (#1095).
 - Swedish braille cleanups (#1134); Finnish and other braille-parser work is not in
   this beta.
+- Nemeth, styled letters (#1228): styled lowercase Greek no longer doubles the
+  Greek-letter indicator (𝛂 is ⠸⠨⠁); Russian letters use the cells of Russian braille
+  after ⠈⠈, and all 33 are included (6.1.3, Appendix C); math-italic Latin letters,
+  including ℎ, are regular type (7.4.3) so they no longer force the English-letter
+  indicator (this changes the `italic_h_planck` golden); 𝚤, 𝚥, ⅆ, ⅇ, ⅈ and ⅉ are
+  letters; Fraktur is not a typeform (7.1), so a Fraktur digit is regular and a bold
+  Fraktur digit is bold.
+- Nemeth, bold (#1236): a bold minus lost its ⠸ (now ⠸⠤); a bold double bar had one ⠸
+  (now ⠸⠳⠸⠳); a bold arrow had the ⠸ before the shape indicator and now has it after
+  the shape and direction indicators (⠫⠸⠒⠒⠕, Rule 22.3); ⠸ goes after a blank or
+  multipurpose indicator, not before it.
+- Nemeth, other (#1240 and fixes found while checking matrix examples): a blank between
+  an abbreviation and a following `+`, `−` or `⋅` (10.6), and the superscript after an
+  abbreviation's period gets no numeric indicator ("in.³"); only the signs listed in
+  Rules 19-21 get the boldface indicator (7.5.1); negated arrows use ⠌ (21.1), ↨ has the
+  directly-over indicator (22.4.2), and harpoon pairs and long arrows follow Rule 21;
+  no punctuation indicator after a word or abbreviation (8.3.2); no multipurpose
+  indicator for a digit after a letter in a script (14.6.b); numeric indicator at the
+  start of a row matrix and after a minus that follows a matrix's enlarged left grouping
+  symbol (3.3.3); an invisible comma added by canonicalization is brailled only between
+  numbers (Rule 78).
+- UEB, letters (#1230): script letters (𝓍, 𝒳, 𝓐) had two typeform roots (⠈⠆⠆ instead of
+  ⠈⠆); ℋ and ℊ had an extra ⠁; ℬ, ℐ, ℽ, ℼ, ℾ and ℿ had no entry and came out as hex codes;
+  𝛁, 𝛻, 𝜵, 𝝯 and 𝞩 are now ∇; 𝝑 and 𝝒 were swapped and capital theta symbols were
+  sigma. A character with a `tc:` rule in an `mo` left U+F8FF in the braille of UEB,
+  Vietnam, Russian, French, Swedish and Finnish; that is fixed.
+- UEB, other: grade 1 indicators placed per GTM 1.7.5(b)/(c) (a leading word stays
+  contracted; the grade 1 word indicator goes just before the first symbol that could
+  be misread; a grade 1 passage starts after a leading lowercase word); `⋯` is ⠲⠲⠲
+  (GTM 15.4); arrows follow GTM 13 (medium shafts for double, dotted and two-headed
+  arrows, plus ⇋, ⤡, ⤢, ⤸, ⤹, ⤻), with filled pentagon, hexagons, octagons and circle,
+  and U+FFFD as the omission sign (#1240).
+- Script letters in other codes (#1235): ℋ and ℊ had an extra ⠁ and ℬ and ℐ were hex codes
+  in Vietnam, French, CMU and Russian; Swedish had no entry for any script letter outside
+  the math alphanumeric block (ℊ, ℋ, ℬ, ℐ, ℒ, ℓ, ℘, ℛ, ℯ, ℰ, ℱ, ℳ, ℴ); in Vietnam a script
+  letter had two ⠆ and a word of script letters had a ⠆ before every letter (now one
+  indicator in front, as for bold).
+- An undefined character is written `\xhhhh` (four hex digits) or `\yhhhhhh`, with no
+  quotes; LaTeX and ASCIIMath write it as itself instead of a hex code with a doubled
+  backslash (#1240).
+- CMU: a blank between an amount and its unit, also before a compound unit such as
+  kg·m/s or km/h (#1181); added ∣, ∠, ∡, ℃, ⊾ and ◯ (with auxiliary parentheses for ∠ and
+  ∡), ⨀ written like ○ as in school, and the blank after `|` only before dots 1, 2 or 3
+  (#1177); ordinals, the "tends to" arrow, bold and Fraktur prefixes, and ℭ and 𝒫 by
+  intent (#1229); a unit after a power of ten (#1219).
+- Italic `h` (U+210E) is read as `h`, like the other italic letters, in braille (#1176)
+  and in speech instead of the Planck constant (#1226).
+- LaTeX braille: the `mmultiscripts` rule dropped `_` or `^` when a script was a single
+  character, so H₂O came out as "H2 O" and Na⁺ as "Na+" (all four script positions had
+  the bug). The empty base `{}` before prescripts is now written whenever anything
+  precedes it, not only a preceding sibling, so prescripts after an arrow no longer
+  attach to the arrow (#1247).
+- Equilibrium arrows (#1251): mhchem's `<=>`, `<=>>` and `<<=>` are U+1F8D1, U+1F8D2 and
+  U+1F8D3 (Unicode 17); fixed in the ASCIIMath, LaTeX and Swedish braille rules,
+  chemistry recognition and Greek speech. MathJax 4's private-use arrows (U+E408-E40A,
+  U+E428-E42E) and elements with mhchem arrow `data-latex` become the real arrows during
+  canonicalization, and an mhchem arrow makes chemistry even when the two sides have
+  different elements. Greek chemistry tests are turned on, and 5-digit `\u` escapes in the
+  Greek, Russian and Swedish rules (which YAML reads as 4 digits) now use the characters.
+- ASCIIMath: a non-breaking space gives `10\ 000`, not `10\000` (#1227, fixes #1115).
 
 ## Canonicalization and parsing fixes
 
@@ -88,6 +259,20 @@ merged into it); work that is still on side branches is not in this beta.
 - Chemistry: crashes in `has_numerical_prescripts` fixed (#1071).
 - `empty` `ot:`/`OT:` and optional-indicator handling in `is_repetitive` (#1034).
 - `include-zip` only matches direct children when looking for shim files (#1079).
+- "arc" followed by a trig name with a single space between them is merged into one
+  function name (#1167). A prime with an author intent is no longer turned into a
+  superscript (#1169). A `:` in a time with `intent=':time'` is kept, not read as a ratio
+  (#1171).
+- Roman numerals: a function name like `mcd` or a lower-case name before `(` is not a
+  Roman numeral (the check uses a new `is_function_name`, and an explicit function
+  application U+2061 after the name also rules it out, e.g. Portuguese `mdc`; upper case
+  `XIV(2)` and lower case `xiv + vi` stay numerals) (#1239). A Roman numeral is a number
+  in any postscript superscript of an `mmultiscripts` with a chemical element base, not
+  only when there is one pair, so mhchem's `Fe^{III}_2` from MathJax reads "3" instead of
+  "cap i cap i cap i" (#1249).
+- A unit after a power of ten (scientific notation) is inferred, with the CMU blank
+  before it (#1219).
+- Chemistry: the state `(ac)` (aqueous in Spanish and Portuguese) is recognized (#1166).
 
 ## Code health, tooling and CI
 
@@ -108,7 +293,9 @@ merged into it); work that is still on side branches is not in this beta.
 ## API notes for the wrappers
 
 The public functions used by the C and Python wrappers (`set_mathml`, `get_spoken_text`,
-`get_braille`, navigation, preferences) were not changed in a visible way. The TTS
+`get_braille`, navigation, preferences) were not changed in a visible way, with one
+exception: an error is now returned for input whose speech (or braille) output or
+intent tree is far larger than the MathML (#1215). The TTS
 feature is gone from the core crate. Rebuild against the new `Rules` directory, since
 many rule files changed.
 
