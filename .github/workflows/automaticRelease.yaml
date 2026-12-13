@@ -588,6 +588,65 @@ jobs:
           TAG=${SAFE_REF}
         fi
         echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+    - name: Build commit list since last stable MathCAT release
+      id: commit-list
+      shell: bash
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        RELEASE_TAG: ${{ steps.set-release-tag.outputs.tag }}
+      run: |
+        if [ -n "${GITHUB_HEAD_REF:-}" ]; then
+          REF="$GITHUB_HEAD_REF"
+        else
+          REF="${GITHUB_REF#refs/heads/}"
+        fi
+
+        # Decide which MathCAT branch the commits come from:
+        #  - latest build (main): MathCAT main
+        #  - other builds (e.g., beta-*): the same-named MathCAT branch, if it exists
+        if [ "$RELEASE_TAG" = "latest" ]; then
+          MC_BRANCH=main
+        elif git ls-remote --heads https://github.com/NSoiffer/MathCAT.git "$REF" | grep -q "refs/heads/$REF"; then
+          MC_BRANCH="$REF"
+        else
+          echo "No matching MathCAT branch for '$REF'; not generating release notes"
+          echo "has-notes=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        echo "Using MathCAT branch: $MC_BRANCH"
+
+        # newest-first list of published, non-prerelease releases whose tag/name is not alpha/beta/rc/candidate
+        LAST=$(gh api --paginate "repos/NSoiffer/MathCAT/releases?per_page=100" \
+          --jq '.[] | select(.draft == false and .prerelease == false and ((((.tag_name // "") + " " + (.name // "")) | test("(^|[^a-z])(alpha|beta|rc)([^a-z]|$)|candidate"; "i")) | not)) | [.tag_name, .published_at] | @tsv' \
+          | head -n1)
+        if [ -z "$LAST" ]; then
+          echo "No previous stable MathCAT release found" >&2
+          exit 1
+        fi
+        LAST_TAG=$(printf '%s' "$LAST" | cut -f1)
+        LAST_DATE=$(printf '%s' "$LAST" | cut -f2)
+        echo "Last stable MathCAT release: $LAST_TAG published $LAST_DATE"
+
+        FORMAT='"- \(.commit.committer.date[0:10]) `\(.sha[0:7])` \(.commit.message | split("\n") | .[0]) (\(.commit.author.name))"'
+        if [ "$MC_BRANCH" = "main" ]; then
+          gh api --paginate "repos/NSoiffer/MathCAT/commits?sha=main&since=$LAST_DATE&per_page=100" \
+            --jq ".[] | $FORMAT" > commits.md
+        else
+          # Compare the release tag to the branch: this yields every commit reachable from the
+          # branch but not from the release, i.e., the branch's own commits plus the commits on
+          # main from the release up to the point where the branch was created.
+          # The compare API lists oldest first, so reverse to get newest first.
+          gh api --paginate "repos/NSoiffer/MathCAT/compare/$LAST_TAG...$MC_BRANCH?per_page=100" \
+            --jq ".commits[] | $FORMAT" | tac > commits.md
+        fi
+
+        {
+          echo "Commits to MathCAT \`$MC_BRANCH\` since $LAST_TAG (published $LAST_DATE): $(wc -l < commits.md)"
+          echo
+          cat commits.md
+        } > release-notes.md
+        echo "Wrote $(wc -l < commits.md) commits to release-notes.md"
+        echo "has-notes=true" >> "$GITHUB_OUTPUT"
     # put the files into the release
     - name: Log resolved release tag
       run: |
@@ -606,6 +665,13 @@ jobs:
           libmathcat_py-64-3.13-linux.zip
           Rules.zip
           Rules-minimized.zip
+    - name: Put commit list in release notes
+      if: steps.commit-list.outputs.has-notes == 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        RELEASE_TAG: ${{ steps.set-release-tag.outputs.tag }}
+      run: |
+        gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
     # The action above generates the release body from the commit log and has no input for notes.
     # If this branch has release notes (RELEASE_NOTES-<version>.md), put them at the top of the body.
     # When there are several (e.g. a beta's notes carried into an rc), use the highest version.
