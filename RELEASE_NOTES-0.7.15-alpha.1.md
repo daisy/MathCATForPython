@@ -30,8 +30,6 @@ up here once they are merged into `main`.
 - **English calculus:** the calculus rules (derivatives, partial derivatives, Leibniz
   and operator forms, higher orders) were consolidated into
   `Rules/Languages/en/SharedRules/calculus.yaml`.
-- **TTS option removed:** the `tts` feature and the speech option of `mathml2text`
-  were removed (the `natural-tts` crate pulled in an old `rustls` with a security issue).
 
 ## Speech and navigation
 
