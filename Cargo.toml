@@ -6,7 +6,7 @@
 
 [package]
 name = "MathCatForPython"
-version = "0.7.9-beta.1"  # on github, this will be replaced by the current MathCAT version
+version = "0.7.15-alpha.1"  # on github, this will be replaced by the current MathCAT version
 authors = ["Neil Soiffer <soiffer@alum.mit.edu>"]
 edition = "2024"
 resolver = "2"    # allows different build dependency features
@@ -19,14 +19,14 @@ name = "libmathcat_py"
 crate-type = ["cdylib"]
 
 [dependencies]
-mathcat = { git = "https://github.com/daisy/MathCAT", branch = "beta-0.7.9" }  # CI rewrites to the MathCAT branch matching this one
+mathcat = { git = "https://github.com/daisy/MathCAT", branch = "main" }  # CI rewrites to the MathCAT branch matching this one
 # mathcat = { path = "../MathCAT/" }  # local default; CI rewrites to git tag "latest"
 # mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest" }
 pyo3 = { version = "0.30", features = ["extension-module", "abi3"] }
 
 [build-dependencies]
 zip = { version = "9.6", default-features = false, features = ["bzip2"] }
-mathcat = { git = "https://github.com/daisy/MathCAT", branch = "beta-0.7.9", features = ["include-zip"] }
+mathcat = { git = "https://github.com/daisy/MathCAT", branch = "main", features = ["include-zip"] }
 # mathcat = { path = "../MathCAT/", features = ["include-zip"] }  # local default; CI rewrites to git tag "latest"
 # mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest", features = ["include-zip"] }
 
