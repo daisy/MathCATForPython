@@ -239,6 +239,10 @@ def convertSSMLTextForNVDA(text: str, language: str | None = None) -> list[str |
 	return out
 
 
+class MathBrailleRegion(braille.Region):
+	"""The braille region showing the math, so that navigation can find it and update it in place."""
+
+
 class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 	"""An NVDA object used to interact with MathML."""
 
@@ -295,7 +299,7 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 		"""Yields braille.Region objects for this MathCATInteraction object."""
 		# log.info("***MathCAT start getBrailleRegions")
 		yield braille.NVDAObjectRegion(self, appendText=" ")
-		region: braille.Region = braille.Region()
+		region: braille.Region = MathBrailleRegion()
 		region.focusToHardLeft = True
 		# libmathcat.SetBrailleWidth(braille.handler.displaySize)
 		try:
@@ -388,13 +392,20 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 			navNode: tuple[str, int] = libmathcat.GetNavigationMathMLId()
 			brailleChars = libmathcat.GetBraille(navNode[0])
 			# log.info(f'braille display = {config.conf["braille"]["display"]}, braille_chars: {braille_chars}')
-			region: braille.Region = braille.Region()
+			# Replace the math shown by getBrailleRegions (the last one, if there are several) rather than adding a second copy
+			buffer = braille.handler.buffer
+			region: braille.Region | None = next(
+				(r for r in reversed(buffer.regions) if isinstance(r, MathBrailleRegion)),
+				None,
+			)
+			if region is None:
+				region = MathBrailleRegion()
+				region.focusToHardLeft = True
+				buffer.regions.append(region)
 			region.rawText = brailleChars
-			region.focusToHardLeft = True
 			region.update()
-			braille.handler.buffer.regions.append(region)
-			braille.handler.buffer.focus(region)
-			braille.handler.buffer.update()
+			buffer.focus(region)
+			buffer.update()
 			braille.handler.update()
 		except Exception as e:
 			log.exception(e)

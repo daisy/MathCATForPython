@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "MathCatForPython"
-version = "0.7.8-alpha"
+version = "0.7.9-beta.1"
 dependencies = [
  "mathcat",
  "pyo3",
@@ -491,9 +491,8 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
 name = "mathcat"
-version = "0.7.8-alpha.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f7a05e9136fd053accbec5d32ee52fcc5ff11150b3f087a8acb6a8d9287180d"
+version = "0.7.9-beta.1"
+source = "git+https://github.com/daisy/MathCAT?branch=beta-0.7.9#a473b80a0f76e41b7a743e050c2dd3585bba5309"
 dependencies = [
  "anyhow",
  "bitflags 2.13.1",
@@ -1102,9 +1101,9 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.5.1"
+version = "9.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3476fd497ac8af5b1ec7b51acab7bef380f7e8dd8e0487595bafd839417a302"
+checksum = "9fffaf455379727f22cc7e9c3cbb53957829e61d7d92d8462d626e7f9114d304"
 dependencies = [
  "bzip2",
  "constant_time_eq",
