@@ -120,28 +120,60 @@ def getLanguageToUse(mathMl: str = "") -> str:
 	return language
 
 
-def convertSSMLTextForNVDA(text: str) -> list[str | SpeechCommand]:
+def setLanguageForMathML(mathMl: str) -> None:
+	"""Tell MathCAT which language to use for `mathMl`; call this before SetMathML.
+
+	If the MathCAT "Language" preference is "Auto", the language found by `getLanguageToUse` is given to MathCAT
+	in "LanguageAuto" and "Language" is left as "Auto", so the next expression's language is found afresh.
+	Otherwise "Language" already names the language and nothing is set.
+
+	:param mathMl: The MathML string to examine for language.
+	"""
+	try:
+		if libmathcat.GetPreference("Language") != "Auto":
+			return
+		# MathCAT should probably be extended to accept "extlang" tagging, but it uses lang-region tagging at the moment
+		libmathcat.SetPreference("LanguageAuto", getLanguageToUse(mathMl))
+	except Exception as e:
+		log.exception(e)
+
+
+def getMathCATSpeechLanguage() -> str:
+	"""Get the language MathCAT is speaking in: the "Language" preference, or if that is "Auto",
+	the "LanguageAuto" value set by the last `setLanguageForMathML` call (the voice's language if there was none).
+
+	:returns: The language string.
+	"""
+	try:
+		language: str = libmathcat.GetPreference("Language")
+		if language != "Auto":
+			return language
+		languageAuto: str = libmathcat.GetPreference("LanguageAuto")
+		if languageAuto:
+			return languageAuto
+	except Exception as e:
+		log.exception(e)
+	return getLanguageToUse()
+
+
+def convertSSMLTextForNVDA(text: str, language: str | None = None) -> list[str | SpeechCommand]:
 	"""
 	Change the SSML in the text into NVDA's command structure.
-	The environment is examined to determine whether a language switch is needed.
+	A language switch is added if the text's language is not NVDA's current language.
 
 	:param text: The SSML text to convert.
+	:param language: The language of the text. Defaults to the language MathCAT is speaking in
+		(see `getMathCATSpeechLanguage`), which is right for text MathCAT generated.
 	:returns: A list of strings and SpeechCommand objects.
 	"""
 	# MathCAT's default rate is 180 wpm.
 	# Assume that 0% is 80 wpm and 100% is 450 wpm and scale accordingly.
 	# log.info(f"\nSpeech str: '{text}'")
 
-	# find MathCAT's language setting and store it away (could be "Auto")
-	# if MathCAT's setting doesn't match NVDA's language setting, change the language that is used
-	mathCATLanguageSetting: str = "en"  # set in case GetPreference fails
-	try:
-		mathCATLanguageSetting = libmathcat.GetPreference("Language")
-	except Exception as e:
-		log.exception(e)
-	language: str = getLanguageToUse()
+	if language is None:
+		language = getMathCATSpeechLanguage()
 	nvdaLanguage: str = getCurrentLanguage().replace("_", "-")
-	# log.info(f"mathCATLanguageSetting={mathCATLanguageSetting}, lang={language}, NVDA={nvdaLanguage}")
+	# log.info(f"lang={language}, NVDA={nvdaLanguage}")
 
 	_monkeyPatchESpeak()
 
@@ -159,13 +191,6 @@ def convertSSMLTextForNVDA(text: str) -> list[str | SpeechCommand]:
 	# as of 7/23, oneCore voices do not implement the CharacterModeCommand despite it being in supported_commands
 	useCharacter: bool = CharacterModeCommand in supportedCommands and synth.name != "oneCore"
 	out: list[str | SpeechCommand] = []
-	if mathCATLanguageSetting != language:
-		# log.info(f"Setting language to {language}")
-		try:
-			libmathcat.SetPreference("Language", language)
-		except Exception as e:
-			log.exception(e)
-			language = mathCATLanguageSetting  # didn't set the language
 	if language != nvdaLanguage:
 		out.append(LangChangeCommand(language))
 
@@ -208,12 +233,6 @@ def convertSSMLTextForNVDA(text: str) -> list[str | SpeechCommand]:
 	# there is a bug in MS Word that concats the math and the next character outside of math, so we add a space
 	out.append(" ")
 
-	if mathCATLanguageSetting != language:
-		# restore the old value (probably "Auto")
-		try:
-			libmathcat.SetPreference("Language", mathCATLanguageSetting)
-		except Exception as e:
-			log.exception(e)
 	if language != nvdaLanguage:
 		out.append(LangChangeCommand(None))
 	# log.info(f"Speech commands: '{out}'")
@@ -555,10 +574,8 @@ class MathCAT(mathPres.MathPresentationProvider):
 			getSynth()._set_rate(_synthesizerRate)
 		# log.info(f'..............get_rate()={getSynth()._get_rate()}, name={synth.name}')
 		try:
-			# need to set Language before the MathML for DecimalSeparator canonicalization
-			language: str = getLanguageToUse(mathml)
-			# MathCAT should probably be extended to accept "extlang" tagging, but it uses lang-region tagging at the moment
-			libmathcat.SetPreference("Language", language)
+			# need to set the language before the MathML for DecimalSeparator canonicalization
+			setLanguageForMathML(mathml)
 			libmathcat.SetMathML(mathml)
 		except Exception as e:
 			log.exception(e)
