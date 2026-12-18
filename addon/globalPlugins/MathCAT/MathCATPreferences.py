@@ -11,7 +11,7 @@ import gettext
 import addonHandler
 from logHandler import log  # logging
 from collections.abc import Callable
-from .MathCAT import convertSSMLTextForNVDA
+from .MathCAT import convertSSMLTextForNVDA, getLanguageToUse
 from ._libmathcat_loader import libmathcat
 from speech import speak
 from zipfile import ZipFile
@@ -921,7 +921,7 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 			str(rate),
 			1,
 		)
-		speak(convertSSMLTextForNVDA(text))
+		speak(convertSSMLTextForNVDA(text, getLanguageToUse()))
 
 	def onPauseFactorChanged(self, event: wx.ScrollEvent) -> None:
 		"""Handles changes to the pause factor slider and updates speech output accordingly.
@@ -955,7 +955,7 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 			pause_factor_300=300 * pauseFactor // 100,
 			pause_factor_600=600 * pauseFactor // 100,
 		)
-		speak(convertSSMLTextForNVDA(text))
+		speak(convertSSMLTextForNVDA(text, getLanguageToUse()))
 
 	def onClickOK(self, event: wx.CommandEvent) -> None:
 		"""Saves current preferences and closes the dialog.
