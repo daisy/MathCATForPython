@@ -124,6 +124,8 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 		UserInterface.setUIValues(self)
 		# Generated Centre(wx.BOTH) centres on NVDA's hidden mainFrame (top-left).
 		self._centrePreferencesDialog()
+		# Selecting the page above can move focus into it, so start on the categories like NVDA's own settings
+		self._listBoxPreferencesTopic.SetFocus()
 
 	def _centrePreferencesDialog(self) -> None:
 		"""Centre the dialog on a visible parent, or on screen if there is none.
@@ -1021,7 +1023,8 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 
 		The panels are pages of a wx.Simplebook, which shows one page at a time.
 		Switching pages moves focus into the new page, which NVDA would announce.
-		Hiding the panel container while switching prevents that.
+		Disabling the panel container while switching prevents that, since a disabled window
+		can't take focus. (Hiding it alone is not enough with the wxWidgets version NVDA 2026.3 uses.)
 
 		:param category: Index of the category whose panel should be shown.
 		"""
@@ -1030,11 +1033,13 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 			return
 		self.Freeze()  # avoid flicker while the panels are hidden
 		try:
+			panels.Disable()
 			panels.Hide()
 			panels.SetSelection(category)
-			panels.Show()
-			self.Layout()
 		finally:
+			panels.Show()
+			panels.Enable()
+			self.Layout()
 			self.Thaw()
 
 	def onLanguage(self, event: wx.CommandEvent) -> None:
@@ -1079,10 +1084,10 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 				if newCategory == 3:
 					newCategory = 0
 				self._listBoxPreferencesTopic.SetSelection(newCategory)
+				# set the focus into the category list box first, so it isn't in the page being hidden
+				self._listBoxPreferencesTopic.SetFocus()
 				# update the ui to show the new page
 				UserInterface.onListBoxCategories(self, event)
-				# set the focus into the category list box
-				self._listBoxPreferencesTopic.SetFocus()
 				# jump out so the tab key is not processed
 				return
 			if event.GetModifiers() == wx.MOD_CONTROL | wx.MOD_SHIFT:
@@ -1091,10 +1096,10 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 				if newCategory == -1:
 					newCategory = 2
 				self._listBoxPreferencesTopic.SetSelection(newCategory)
+				# set the focus into the category list box first, so it isn't in the page being hidden
+				self._listBoxPreferencesTopic.SetFocus()
 				# update the ui to show the new page
 				UserInterface.onListBoxCategories(self, event)
-				# update the ui to show the new page
-				self._listBoxPreferencesTopic.SetFocus()
 				# jump out so the tab key is not processed
 				return
 			if event.GetModifiers() == wx.MOD_NONE and (
