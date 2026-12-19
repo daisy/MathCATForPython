@@ -403,7 +403,9 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 		self._updateBraille()
 
 	def routeToBraillePosition(self, position: int) -> None:
-		"""Moves the navigation to the node shown at a position in the braille, and speaks that node.
+		"""Moves the navigation to the node shown at a position in the braille.
+
+		As when routing in text, the new position is only spoken if NVDA's "speak character when routing" option is on.
 
 		:param position: The 0-based position in the braille that MathCAT generated for the expression.
 		"""
@@ -412,8 +414,9 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 			# The returned offset counts braille characters (e.g., including a number sign), but navigation
 			# wants an offset into the characters of the node, so move to the entire node.
 			libmathcat.SetNavigationNode(nodeId, 0)
-			text: str = libmathcat.DoNavigateCommand("ReadCurrent")
-			speech.speak(convertSSMLTextForNVDA(text))
+			if config.conf["braille"]["speakOnRouting"]:
+				text: str = libmathcat.DoNavigateCommand("ReadCurrent")
+				speech.speak(convertSSMLTextForNVDA(text))
 		except Exception:
 			log.exception(f"MathCAT: unable to route to braille position {position}")
 			# Translators: this message directs users to look in the log file
