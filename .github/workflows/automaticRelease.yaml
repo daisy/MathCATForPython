@@ -7,52 +7,6 @@ on:
   workflow_dispatch:
 
 jobs:
-  l10n:
-    name: l10n
-    if: github.ref == 'refs/heads/main'
-    continue-on-error: true
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
-    # main only accepts changes through squash-merged pull requests (repository ruleset),
-    # so the translations go on a branch, get a pull request, and that pull request is merged.
-    - name: Merge l10n updates through a pull request
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        SYNC_BRANCH: update-translations
-      run: |
-        git config --global user.name github-actions
-        git config --global user.email github-actions@github.com
-        git remote add l10n https://github.com/nvdaaddons/MathCAT
-        git fetch l10n
-        git checkout -B "$SYNC_BRANCH"
-        git reset l10n/stable -- addon/doc addon/locale
-        if git diff --cached --quiet; then
-          echo "No translation changes"
-          exit 0
-        fi
-        git commit -m "Update translations"
-        git push --force origin "$SYNC_BRANCH"
-        PR=$(gh pr list --head "$SYNC_BRANCH" --base main --state open --json url --jq '.[0].url // empty')
-        if [ -z "$PR" ]; then
-          PR=$(gh pr create --base main --head "$SYNC_BRANCH" --title "Update translations" \
-            --body "Translations from the NVDA add-on translation repository (nvdaaddons/MathCAT, branch stable).")
-        fi
-        # Merge by URL and without --delete-branch: either would make gh switch the local checkout,
-        # which fails because the working tree still has main's copies of the translated files.
-        # GitHub may still be working out whether a new pull request can be merged, so try a few times.
-        for i in 1 2 3; do
-          if gh pr merge "$PR" --squash; then break; fi
-          if [ "$(gh pr view "$PR" --json state --jq .state)" = MERGED ]; then break; fi
-          if [ "$i" = 3 ]; then exit 1; fi
-          sleep 15
-        done
-        git push origin --delete "$SYNC_BRANCH" || true
-
   zip-rules:
     name: zip up the rules directory
     runs-on: ubuntu-latest
@@ -333,9 +287,10 @@ jobs:
 
   build-addon:
     name: build-addon
-    # l10n only runs on main, which makes a plain `needs` skip this job (and so the pre-release)
-    # on every other branch. Allow a skipped l10n, but only build the addon (and so publish a
-    # pre-release) for main and for beta-*/rc-* branches that mirror MathCAT's beta and rc builds.
+    # Only build the addon (and so publish a pre-release) for main and for beta-*/rc-* branches
+    # that mirror MathCAT's beta and rc builds.
+    # Translations: the old l10n job synced from nvdaaddons/MathCAT, which NVDA no longer uses
+    # (add-on translations moved to Crowdin), and it was overwriting newer translations, so it was removed.
     if: >
       !cancelled() && !failure() &&
       github.event_name != 'pull_request' &&
@@ -343,7 +298,7 @@ jobs:
       startsWith(github.ref, 'refs/heads/beta-') ||
       startsWith(github.ref, 'refs/heads/rc-'))
     continue-on-error: false
-    needs: [l10n, zip-rules, rust-32, rust-64]
+    needs: [zip-rules, rust-32, rust-64]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
@@ -518,8 +473,8 @@ jobs:
 
   pre-release:
     name: Pre Release
-    # A plain success() also fails when an ancestor (l10n, which only runs on main) was skipped,
-    # so check for failures explicitly and keep to the same branches that build-addon runs for.
+    # Check for failures explicitly (a plain success() fails when an ancestor was skipped)
+    # and keep to the same branches that build-addon runs for.
     if: >
       !cancelled() && !failure() &&
       github.event_name != 'pull_request' &&
