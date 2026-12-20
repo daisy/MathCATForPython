@@ -6,14 +6,19 @@
 //! Navigation can be done via calls to either:
 //! * [`DoNavigateKeyPress`] (takes key events as input)
 //! * [`DoNavigateCommand`] (takes the commands the key events internally map to)
+//!
 //! Both return a string to speak.
 //! To highlight the node on is on, 'id's are used. If they weren't already present,
 //! [`SetMathML`] returns a string representing MathML that contains 'id's for any node that doesn't already
-//! have an 'id' set. You can get the current node with
+//! have an 'id' set. To highlight the current node, call [`GetNavigationHighlightIds`]: it returns the 'id's of the
+//! elements to highlight and the character to highlight in them. You can get the current node with
+//!
 //! * [`GetNavigationMathMLId`]
 //! * [`GetNavigationMathML`] -- returns a string representing the MathML for the selected node
-//! Note: a second integer is returned. This is the offset in characters for a leaf node.
-//!   This is needed when navigating by character for multi-symbol leaf nodes such as "sin" and "1234"
+//!
+//! Note: a second integer, an offset, is returned. It is usually 0. For a leaf node, it can be the character in the leaf
+//!   (starting at 1), when navigating by character for multi-symbol leaf nodes such as "sin" and "1234".
+//!   For a node that intent made (one that is not in the MathML), it tells that node apart from the element it came from.
 //!
 //! It is also possible to find out what preferences are currently set by calling [`GetPreference`]
 //!
@@ -173,6 +178,16 @@ pub fn GetNavigationMathML(_py: Python) -> PyResult<(String, usize)> {
     return convert_error( get_navigation_mathml() );
 }
 
+#[pyfunction]
+/// Return the ids of the MathML elements to highlight for the current (navigation) node, and the character to highlight.
+/// The character (starting at 1) is only given when there is one id and it is a leaf: 0 means all of the elements.
+/// A node that intent made (e.g., `v₀` in `v₀²`) is not displayed: the MathML elements in it are returned (`v` and `0`),
+/// in document order. If there are none (e.g., a literal in an intent), the id of the element it came from is returned.
+/// Unless intent made the navigation node, this is the same as [`GetNavigationMathMLId`] with the id in a list.
+pub fn GetNavigationHighlightIds(_py: Python) -> PyResult<(Vec<String>, usize)> {  // type in Python is tuple[list[str], int]
+    return convert_error( get_navigation_highlight_ids() );
+}
+
 #[pymodule]
 fn libmathcat_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(SetRulesDir, m)?)?;
@@ -190,6 +205,7 @@ fn libmathcat_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(DoNavigateCommand, m)?)?;
     m.add_function(wrap_pyfunction!(GetNavigationMathMLId, m)?)?;
     m.add_function(wrap_pyfunction!(GetNavigationMathML, m)?)?;
+    m.add_function(wrap_pyfunction!(GetNavigationHighlightIds, m)?)?;
 
     return Ok( () );
 }
