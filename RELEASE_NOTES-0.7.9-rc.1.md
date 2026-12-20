@@ -89,7 +89,6 @@ NVDA needs plain version numbers.
 
 ### Internals
 
-* The text-to-speech option was removed from the core library, because a library it used had a security problem.
 * Many internal clean-ups and dependency updates.
 
 ### Docs
