@@ -1,0 +1,370 @@
+# MathCAT NVDA add-on: ja translation.
+# Strings marked as copied were taken from NVDA's own translations by scripts/fill_translations_from_nvda.py.
+msgid ""
+msgstr ""
+"Project-Id-Version: 'MathCAT' '0.7.6'\n"
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2026-12-20 00:30-0800\n"
+"PO-Revision-Date: 2026-12-20 00:30-0800\n"
+"Last-Translator: NVDA translators (via scripts/"
+"fill_translations_from_nvda.py)\n"
+"Language-Team: ja <nvda-translations@groups.io>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Translators: this message directs users to look in the log file
+msgid "Error in starting navigation of math: see NVDA error log for details"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: this message directs users to look in the log file
+msgid "Error in brailling math: see NVDA error log for details"
+msgstr "数式点字のエラー: 詳細は NVDA のログを参照してください。"
+
+#. Translators: this message directs users to look in the log file
+msgid "Error in navigating math: see NVDA error log for details"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: Message to be announced during Keyboard Help
+msgid "Copy navigation focus to clipboard"
+msgstr "ナビゲーションのフォーカスをクリップボードにコピー"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: Name of the section in "Input gestures" dialog.
+msgid "Clipboard"
+msgstr "クリップボード"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: copy to clipboard
+msgid "copy as "
+msgstr "コピー形式"
+
+#. Translators: this message directs users to look in the log file
+msgid "unable to copy math: see NVDA error log for details"
+msgstr ""
+
+#. Translators: this message directs users to look in the log file
+msgid "MathCAT initialization failed: see NVDA error log for details"
+msgstr ""
+
+#. Translators: this message directs users to look in the log file
+msgid "Illegal MathML found: see NVDA error log for details"
+msgstr ""
+
+#. Translators: this message directs users to look in the log file
+msgid "Error in speaking math: see NVDA error log for details"
+msgstr ""
+
+#. Translators: shows the version of the MathCAT rules engine, e.g. "Version 0.5.14"
+#, python-brace-format
+msgid "Version {version}"
+msgstr ""
+
+#. Translators: menu item -- use the language of the voice chosen in the NVDA speech settings dialog
+#. "Auto" == "Automatic" -- other items in menu are "English (en)", etc., so this matches that style
+msgid "Use Voice's Language (Auto)"
+msgstr ""
+
+#. Translators: this is a test string that is spoken. Only translate "the square root of x squared plus y squared"
+msgid ""
+"<prosody rate='XXX%'>the square root of x squared plus y squared</prosody>"
+msgstr ""
+
+#. Translators: this is a test string that is spoken. Only translate "the fraction with numerator"
+#. and other parts NOT inside '<.../>',
+#, python-brace-format
+msgid ""
+"<prosody rate='{rate}%'>the fraction with numerator <break "
+"time='{pause_factor_300}ms'/>                <mark name='M63i335o-4'/> <say-"
+"as interpret-as='characters'>x</say-as> to the <mark name='M63i335o-5'/"
+">                <say-as interpret-as='characters'>n</say-as> <phoneme "
+"alphabet='ipa' ph='θ'>-th</phoneme>                power <break "
+"time='{pause_factor_128}ms'/> <mark name='M63i335o-6'/> plus  <mark "
+"name='M63i335o-7'/>1                <break time='{pause_factor_300}ms'/> and "
+"denominator <mark name='M63i335o-10'/>                <say-as interpret-"
+"as='characters'>x</say-as> to the <mark name='M63i335o-11'/>                "
+"<say-as interpret-as='characters'>n</say-as> <phoneme alphabet='ipa' ph='θ'>-"
+"th</phoneme>power                <break time='{pause_factor_128}ms'/> <mark "
+"name='M63i335o-12'/> minus  <mark name='M63i335o-13'/>1                "
+"<break time='{pause_factor_600}ms'/>end fraction <break "
+"time='{pause_factor_150}ms'/>"
+msgstr ""
+
+#. Translators: title for MathCAT preferences dialog
+msgid "MathCAT Preferences"
+msgstr ""
+
+#. Translators: A heading that labels three navigation pane tab names in the MathCAT dialog
+msgid "Categories:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
+#. Translators: options for Copy expression to clipboard as -- speech text
+msgid "Speech"
+msgstr "読み上げテキスト"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
+msgid "Braille"
+msgstr "点字"
+
+#. Translators: this is the text label for whom to target the speech for (options are below)
+msgid "Generate speech for:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: these are the categories of impairments that MathCAT supports
+#. Translators: Learning disabilities includes dyslexia and ADHD
+msgid "Learning disabilities"
+msgstr "学習障害"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: target people who are blind
+msgid "Blindness"
+msgstr "視覚障害"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: target people who have low vision
+msgid "Low vision"
+msgstr "ロービジョン"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: label for pull down allowing users to choose the speech language for math
+msgid "Language:"
+msgstr "言語:"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: label for pull down to specify what character to use in numbers as the decimal separator
+msgid "Decimal separator for numbers:"
+msgstr "数値の小数点記号"
+
+#. Translators: options for decimal separator -- "Auto" = automatically pick the choice based on the language
+msgid "Auto"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for decimal separator -- "Custom" = user sets it
+#. Currently there is no UI for how it is done yet, but eventually there will be a dialog that pops up to set it
+msgid "Custom"
+msgstr "カスタム"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: label for pull down allowing users to choose the "style" (version, rules) of speech for math
+msgid "Speech style:"
+msgstr "音声のスタイル:"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: label for pull down to specify how verbose/terse the speech should be
+msgid "Speech verbosity:"
+msgstr "音声の詳細レベル:"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for speech verbosity -- "terse" = use less words
+#. Translators: options for navigation verbosity -- "terse" = use less words
+msgid "Terse"
+msgstr "簡潔"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for speech verbosity -- "medium" = try to be nether too terse nor too verbose words
+#. Translators: options for navigation verbosity -- "medium" = try to be nether too terse nor too verbose words
+msgid "Medium"
+msgstr "中間"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for speech verbosity -- "verbose" = use more words
+#. Translators: options for navigation verbosity -- "verbose" = use more words
+msgid "Verbose"
+msgstr "詳細"
+
+#. Translators: label for slider that specifies a percentage of the normal speech rate that should be used for math
+msgid "Relative speech rate:"
+msgstr ""
+
+#. Translators: label for slider that specifies relative factor to increase or decrease pauses in the math speech
+msgid "Pause factor:"
+msgstr ""
+
+#. Translators: label for check box controling a beep sound
+msgid "Make a sound when starting/ending math speech"
+msgstr ""
+
+#. Translators: label for pull down to specify a subject area (Geometry, Calculus, ...)
+msgid "Subject area to be used when it cannot be determined automatically:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: a generic (non-specific) math subject area
+msgid "General"
+msgstr "一般"
+
+#. Translators: label for pull down to specify how verbose/terse the speech should be
+msgid "Speech for chemical formulas:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: values for chemistry options with example speech in parenthesis
+msgid "Spell it out (H 2 O)"
+msgstr "スペルアウト (H 2 O)"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: values for chemistry options with example speech in parenthesis (never interpret as chemistry)
+msgid "Off (H sub 2 O)"
+msgstr "オフ (H sub 2 O)"
+
+#. Translators: label for pull down to specify one of three modes use to navigate math expressions
+msgid "Navigation mode to use when beginning to navigate an equation:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: names of different modes of navigation. "Enhanced" mode understands math structure
+msgid "Enhanced"
+msgstr "拡張"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "Simple" walks by character expect for things like fractions, roots, and scripts
+msgid "Simple"
+msgstr "シンプル"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "Character" moves around by character, automatically moving into fractions, etc
+msgid "Character"
+msgstr "文字"
+
+#. Translators: label for checkbox that controls whether any changes to the navigation mode should be preserved
+msgid "Reset navigation mode on entry to an expression"
+msgstr ""
+
+#. Translators: label for pull down to specify whether the expression is spoken or described (an overview)
+msgid "Navigation speech to use when beginning to navigate an equation:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "Speak" the expression after moving to it
+msgid "Speak"
+msgstr "読み上げ"
+
+#. Translators: "Describe" the expression after moving to it ("overview is a synonym")
+msgid "Describe/overview"
+msgstr ""
+
+#. Translators: label for checkbox that controls whether any changes to the speak vs overview reading should be ignored
+msgid "Reset navigation speech on entry to an expression"
+msgstr ""
+
+#. Translators: label for checkbox that controls whether arrow keys move out of fractions, etc.,
+#. or whether you have to manually back out of the fraction, etc.
+msgid "Automatic zoom out of 2D notations"
+msgstr ""
+
+#. Translators: label for pull down to specify whether you want a terse or verbose reading of navigation commands
+msgid "Speech amount for navigation:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: label for pull down to specify how math will be copied to the clipboard
+msgid "Copy math as:"
+msgstr "数式のコピー:"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for Copy expression to clipboard as -- "MathML"
+msgid "MathML"
+msgstr "MathML"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for Copy expression to clipboard as -- "LaTeX"
+msgid "LaTeX"
+msgstr "LaTeX"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for Copy expression to clipboard as -- "ASCIIMath"
+msgid "ASCIIMath"
+msgstr "ASCIIMath"
+
+#. Translators: label for pull down to specify which braille code to use
+msgid "Braille math code for refreshable displays:"
+msgstr ""
+
+#. Translators: label for pull down to specify how braille dots should be modified when navigating/selecting subexprs
+msgid "Highlight with dots 7 && 8 the current nav node:"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: options for using dots 7 and 8:
+#. Translators: "off" -- don't highlight
+msgid "Off"
+msgstr "なし"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "First character" -- only the first character of the current navigation node uses dots 7 & 8
+msgid "First character"
+msgstr "最初の文字"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "Endpoints" -- only the first and last character of the current navigation node uses dots 7 & 8
+msgid "Endpoints"
+msgstr "最初と最後の文字"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: "All" -- all the characters for the current navigation node use dots 7 & 8
+msgid "All"
+msgstr "すべて"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: dialog "ok" button
+msgid "OK"
+msgstr "OK"
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: dialog "cancel" button
+msgid "Cancel"
+msgstr "キャンセル"
+
+#. Translators: dialog "apply" button
+msgid "Apply"
+msgstr ""
+
+#. Translators: button to reset all the preferences to their default values
+msgid "Reset to defaults"
+msgstr ""
+
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
+#. Translators: button to bring up a help page
+msgid "Help"
+msgstr "ヘルプ"
+
+#. Translators: this show up in the NVDA preferences dialog. It opens the MathCAT preferences dialog
+msgid "&MathCAT Settings..."
+msgstr ""
+
+#. Add-on summary, usually the user visible name of the addon.
+#. Translators: Summary for this add-on
+#. to be shown on installation and add-on information found in Add-ons Manager.
+msgid "MathCAT: speech and braille from MathML"
+msgstr ""
+
+#. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
+msgid ""
+"MathCAT is a replacement for MathPlayer which has been discontinued.\n"
+"        It provides speech and braille support, and also supports "
+"MathPlayer's three modes of navigation.\n"
+"        The supported languages are: Chinese (Traditional), English, "
+"Finnish, French,\n"
+"        German, Greek, Hungarian, Indonesian, Norwegian, Polish, Russian, "
+"Spanish, Swedish, and Vietnamese.\n"
+"        The supported braille codes are: Nemeth, UEB Technical, CMU (Spanish/"
+"Portuguese),\n"
+"        Russian, Swedish, and Vietnamese braille code standards.\n"
+"        Also supported are the German/Austrian braille code standards for "
+"ASCIIMath and LaTeX math markup.\n"
+"        Other language and braille code translations are in progress."
+msgstr ""
