@@ -144,9 +144,10 @@ msgstr "Baixa visão"
 msgid "Language:"
 msgstr "Idioma:"
 
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/pt_BR).
 #. Translators: label for pull down to specify what character to use in numbers as the decimal separator
 msgid "Decimal separator for numbers:"
-msgstr ""
+msgstr "Separador decimal de números:"
 
 #. Translators: options for decimal separator -- "Auto" = automatically pick the choice based on the language
 msgid "Auto"
@@ -209,9 +210,10 @@ msgstr "Fala para fórmulas químicas:"
 msgid "Spell it out (H 2 O)"
 msgstr "Soletre (H 2 O)"
 
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/pt_BR).
 #. Translators: values for chemistry options with example speech in parenthesis (never interpret as chemistry)
 msgid "Off (H sub 2 O)"
-msgstr ""
+msgstr "Desligado (H sub 2 O)"
 
 #. Translators: label for pull down to specify one of three modes use to navigate math expressions
 msgid "Navigation mode to use when beginning to navigate an equation:"
@@ -262,17 +264,20 @@ msgstr "Quantidade de fala para navegação:"
 msgid "Copy math as:"
 msgstr "Copiar matemática como:"
 
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/pt_BR).
 #. Translators: options for Copy expression to clipboard as -- "MathML"
 msgid "MathML"
-msgstr ""
+msgstr "MathML"
 
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/pt_BR).
 #. Translators: options for Copy expression to clipboard as -- "LaTeX"
 msgid "LaTeX"
-msgstr ""
+msgstr "LaTeX"
 
+# Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/pt_BR).
 #. Translators: options for Copy expression to clipboard as -- "ASCIIMath"
 msgid "ASCIIMath"
-msgstr ""
+msgstr "ASCIIMath"
 
 #. Translators: label for pull down to specify which braille code to use
 msgid "Braille math code for refreshable displays:"
