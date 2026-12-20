@@ -45,7 +45,7 @@ These are the changes since version 0.7.7.
 
 | Area | Since 0.7.7 |
 | ---- | ----------- |
-| Speech | New languages: **Japanese**, **Simplified Chinese** and **Persian**. Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**. Long division and stacked addition/subtraction are spoken in every language. |
+| Speech | New languages: **Japanese**, **Simplified Chinese** and **Persian**. Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**. Units and currencies are recognized and spoken much better. Long division and stacked addition/subtraction are spoken in every language. |
 | Braille | Many **Nemeth** fixes, checked against the 2022 Nemeth code examples; **UEB** updated to the latest Guidance for Technical Material (GTM); much better **CMU** coverage; script letters fixed in every braille code |
 | Navigation | Systems of equations are navigated one equation at a time; things that say nothing are skipped; long division and stacked arithmetic can be navigated by digit, row and column |
 | NVDA addon | **Language: Auto** now finds the language for each expression; the math braille is updated in place; released on NVDA's **beta** channel |
@@ -58,10 +58,12 @@ These are the changes since version 0.7.7.
 * **Elementary math** — long division and stacked addition, subtraction and multiplication (`mstack` and `mlongdiv`) are spoken, with carries, borrows and repeating decimals.
 * **Congruences** — "a ≡ b (mod n)" and "a ≡ b mod n" are spoken as congruences ("a is congruent to b modulo n").
 * **Inverse functions** — f⁻¹(x) is read as an inverse function for any function name. "arc" is only said for trig functions, so "arc f" and "arc the log of x" are gone.
-* **Functions** — (g/f)(x) and (fg)(x) are read as a function applied to x. ISO names such as arsinh are read like arcsinh.
-* **Units** — no extra "times" before a unit, so "(1.2 ± 0.1) m" no longer says "times metres".
+* **Functions** — (g/f)(x), (fg)(x) and (sin² + cos²)(θ) are read as a function applied to the argument. ISO names such as arsinh are read like arcsinh.
+* **Units and currencies** — recognized in more places, with the right plural (and, in languages that need it, the right gender), including in compound units such as "kilometres per hour". Brackets around units are silent, as in 5 J/(kg·K). "μ" works as a unit prefix. Currency amounts such as "$x" are read in the right order and number. There is no extra "times" before a unit, so "(1.2 ± 0.1) m" no longer says "times metres".
 * **Scripts** — when there is only one pair of scripts before or after the base, an empty script is no longer read as "none".
 * **Italic h** — read as "h", not as the Planck constant.
+* **Greek letters** — many bold, italic and other styled Greek letters were read as the wrong letter; Greek Σ and Π used as sum and product are read as sum and product.
+* **Arrays** — an array is read as "array with ..." instead of "table with ...".
 * **Chemistry** — every equilibrium arrow is spoken, including the new Unicode 17 arrows and the ones MathJax 4 makes; "(ac)" is recognized as aqueous in Spanish and Portuguese.
 * **Tables** — the number of rows and columns comes from the table itself, so row labels are not counted as a column.
 * **SAPI 5 voices** — pause tags are now correct, which fixes speech problems with some SAPI 5 voices.
@@ -89,17 +91,18 @@ These are the changes since version 0.7.7.
 * A system of equations is navigated one equation at a time, and zooming into an aligned equation goes one level at a time.
 * Things that say nothing (such as invisible operators) are skipped when zooming and moving.
 * In Simple mode, zooming into a table row no longer says the column twice.
+* Zooming into a currency amount such as $3, and into things with an author intent such as gcd, works; the intent name is said when zooming in and out.
 * Switching to Character mode keeps your place; the second press of "toggle speech mode" turns speech back on; a new expression clears the placemarkers.
 * The braille highlight follows the navigation node more accurately.
 
 ##### Braille
 
 * **Nemeth** — checked against the 2022 Nemeth code examples (characters, units and abbreviations, omissions, print spaces, negated signs); bold signs, styled letters (Greek, Russian, italic, Fraktur) and arrows are fixed.
-* **UEB** — updated to GTM Section 3 (2018 update), GTM 1.7 and BANA 2026 guidance: where grade 1 indicators go, the ellipsis, arrows, and script letters.
+* **UEB** — updated to GTM Section 3 (2018 update), GTM 1.7, BANA 2026 guidance and the 2025 UEB update: where grade 1 indicators go, function names such as sin are not treated as words, the ellipsis, arrows, script letters, and tables without brackets on both sides.
 * **CMU** — many additions: a space between a number and its unit, more symbols (angles, °C, negated relations, aleph, the universal set), ordinals, "/" as "such that", and abbreviated forms.
 * **Script letters** — fixed in Vietnamese, French, CMU, Russian and Swedish braille (some came out as hex codes).
 * **Russian** — spaces become braille blanks.
-* **LaTeX and ASCIIMath** — chemistry scripts such as H₂O and Na⁺ are written correctly, and "mod" is spaced from its operands.
+* **LaTeX and ASCIIMath** — chemistry scripts such as H₂O and Na⁺ are written correctly; "mod" is spaced from its operands; tables without brackets and invisible brackets `{: :}` are supported; "~" is written correctly; single characters are no longer put in quotes.
 * An undefined character is written as `\xhhhh`.
 
 ##### NVDA addon (MathCATForPython)
@@ -114,7 +117,8 @@ These are the changes since version 0.7.7.
 * "∣" (`\mid`) is read as "|" in set builders and in P(A ∣ B).
 * Function names such as "mcd" are no longer read as Roman numerals; "Fe^{III}" reads "3".
 * A prime with an author intent, a ":" in a time, and "arc" followed by a trig name are handled correctly.
-* Vector arrows from KaTeX are recognized as vectors.
+* Vector arrows from KaTeX are recognized as vectors, and the arrows MathJax 4 uses are handled.
+* MathCAT no longer replaces an author's intent with its own guess, and an intent on the `math` element no longer causes a crash.
 
 ##### Internals
 
