@@ -53,12 +53,13 @@ jobs:
       shell: python
     - name: Build add-on
       run: scons
-    - name: Push changes
+    # main only accepts changes through pull requests (repository ruleset), so the version
+    # commit is not pushed to main; the release tag below points to it instead.
+    - name: Commit the version
       run: |
         git config --global user.name github-actions
         git config --global user.email github-actions@github.com
         git commit -a -m "Update buildVars"
-        git push origin HEAD:main
     - id: import_gpg
       if: ${{ inputs.signAddOn }}
       name: Import GPG key
