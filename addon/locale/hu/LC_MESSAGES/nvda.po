@@ -15,9 +15,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in starting navigation of math: see NVDA error log for details"
 msgstr ""
+"Hiba történt a matematikai navigáció indításakor: További részletekért nézze "
+"meg az NVDA naplófájlt"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: this message directs users to look in the log file
@@ -26,9 +29,12 @@ msgstr ""
 "Hiba történt a matematikai tartalom Braille megjelenítése során: További "
 "részletekért nézze meg az nVDA naplófájlt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in navigating math: see NVDA error log for details"
 msgstr ""
+"Hiba történt a matematikai navigáció során: További részletekért nézze meg "
+"az NVDA naplófájlt"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: Message to be announced during Keyboard Help
@@ -45,37 +51,51 @@ msgstr "Vágólap"
 msgid "copy as "
 msgstr "másolás mint "
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "unable to copy math: see NVDA error log for details"
 msgstr ""
+"Nem sikerült a matematikai tartalom másolása: További részletekért nézze meg "
+"az NVDA naplófájlt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "MathCAT initialization failed: see NVDA error log for details"
 msgstr ""
+"A MathCAT indítása sikertelen: További részletekért nézze meg az NVDA "
+"naplófájlt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Illegal MathML found: see NVDA error log for details"
-msgstr ""
+msgstr "Érvénytelen MathML: További részletekért nézze meg az NVDA naplófájlt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in speaking math: see NVDA error log for details"
 msgstr ""
+"Hiba történt a matematikai tartalom felolvasásakor: További részletekért "
+"nézze meg az NVDA naplófájlt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: shows the version of the MathCAT rules engine, e.g. "Version 0.5.14"
 #, python-brace-format
 msgid "Version {version}"
-msgstr ""
+msgstr "Verzió: {version}"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: menu item -- use the language of the voice chosen in the NVDA speech settings dialog
 #. "Auto" == "Automatic" -- other items in menu are "English (en)", etc., so this matches that style
 msgid "Use Voice's Language (Auto)"
-msgstr ""
+msgstr "A hang nyelvének használata (automatikus)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the square root of x squared plus y squared"
 msgid ""
 "<prosody rate='XXX%'>the square root of x squared plus y squared</prosody>"
-msgstr ""
+msgstr "<prosody rate='XXX%'>négyzetgyök x négyzet plusz y négyzet</prosody>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the fraction with numerator"
 #. and other parts NOT inside '<.../>',
 #, python-brace-format
@@ -95,14 +115,26 @@ msgid ""
 "<break time='{pause_factor_600}ms'/>end fraction <break "
 "time='{pause_factor_150}ms'/>"
 msgstr ""
+"<prosody rate='{rate}%'>tört, a számláló <break time='{pause_factor_300}ms'/"
+"> <mark name='M63i335o-4'/> <say-as interpret-as='characters'>x</say-as> az "
+"<mark name='M63i335o-5'/> <say-as interpret-as='characters'>n</say-as> edik "
+"hatványon <break time='{pause_factor_128}ms'/> <mark name='M63i335o-6'/> "
+"plusz <mark name='M63i335o-7'/>1 <break time='{pause_factor_300}ms'/> a "
+"nevező <mark name='M63i335o-10'/> <say-as interpret-as='characters'>x</say-"
+"as> az <mark name='M63i335o-11'/> <say-as interpret-as='characters'>n</say-"
+"as> edik hatványon <break time='{pause_factor_128}ms'/> <mark "
+"name='M63i335o-12'/> mínusz <mark name='M63i335o-13'/>1 <break "
+"time='{pause_factor_600}ms'/>tört vége <break time='{pause_factor_150}ms'/>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: title for MathCAT preferences dialog
 msgid "MathCAT Preferences"
-msgstr ""
+msgstr "MathCAT beállítások"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: A heading that labels three navigation pane tab names in the MathCAT dialog
 msgid "Categories:"
-msgstr ""
+msgstr "Kategóriák:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
@@ -120,9 +152,10 @@ msgstr "Navigáció"
 msgid "Braille"
 msgstr "Braille"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is the text label for whom to target the speech for (options are below)
 msgid "Generate speech for:"
-msgstr ""
+msgstr "Beszéd készítése a következők számára:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: these are the categories of impairments that MathCAT supports
@@ -150,9 +183,10 @@ msgstr "Nyelv:"
 msgid "Decimal separator for numbers:"
 msgstr "Tizedesvessző"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: options for decimal separator -- "Auto" = automatically pick the choice based on the language
 msgid "Auto"
-msgstr ""
+msgstr "Automatikus"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: options for decimal separator -- "Custom" = user sets it
@@ -188,30 +222,35 @@ msgstr "Közepes"
 msgid "Verbose"
 msgstr "Bőbeszédű"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies a percentage of the normal speech rate that should be used for math
 msgid "Relative speech rate:"
-msgstr ""
+msgstr "Relatív beszédsebesség:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies relative factor to increase or decrease pauses in the math speech
 msgid "Pause factor:"
-msgstr ""
+msgstr "Szünetek hossza:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for check box controling a beep sound
 msgid "Make a sound when starting/ending math speech"
-msgstr ""
+msgstr "Hangjelzés a matematikai beszéd elején és végén"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify a subject area (Geometry, Calculus, ...)
 msgid "Subject area to be used when it cannot be determined automatically:"
-msgstr ""
+msgstr "Tárgykör, ha nem állapítható meg automatikusan:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: a generic (non-specific) math subject area
 msgid "General"
 msgstr "Általános"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how verbose/terse the speech should be
 msgid "Speech for chemical formulas:"
-msgstr ""
+msgstr "Kémiai képletek felolvasása:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: values for chemistry options with example speech in parenthesis
@@ -223,9 +262,10 @@ msgstr "Kimond (H 2 O)"
 msgid "Off (H sub 2 O)"
 msgstr "Ki (H alsó index 2 O)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify one of three modes use to navigate math expressions
 msgid "Navigation mode to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "Navigációs mód egy egyenlet navigálásának kezdetén:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: names of different modes of navigation. "Enhanced" mode understands math structure
@@ -242,35 +282,41 @@ msgstr "Egyszerű"
 msgid "Character"
 msgstr "Karakter"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the navigation mode should be preserved
 msgid "Reset navigation mode on entry to an expression"
-msgstr ""
+msgstr "A navigációs mód visszaállítása egy kifejezésbe lépéskor"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether the expression is spoken or described (an overview)
 msgid "Navigation speech to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "Felolvasás egy egyenlet navigálásának kezdetén:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: "Speak" the expression after moving to it
 msgid "Speak"
 msgstr "Kimond"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: "Describe" the expression after moving to it ("overview is a synonym")
 msgid "Describe/overview"
-msgstr ""
+msgstr "Leírás/áttekintés"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the speak vs overview reading should be ignored
 msgid "Reset navigation speech on entry to an expression"
-msgstr ""
+msgstr "A navigációs felolvasás visszaállítása egy kifejezésbe lépéskor"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether arrow keys move out of fractions, etc.,
 #. or whether you have to manually back out of the fraction, etc.
 msgid "Automatic zoom out of 2D notations"
-msgstr ""
+msgstr "Automatikus kilépés a kétdimenziós jelölésekből"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether you want a terse or verbose reading of navigation commands
 msgid "Speech amount for navigation:"
-msgstr ""
+msgstr "Beszéd mennyisége navigáláskor:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: label for pull down to specify how math will be copied to the clipboard
@@ -292,13 +338,15 @@ msgstr "LaTeX"
 msgid "ASCIIMath"
 msgstr "ASCIIMath"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify which braille code to use
 msgid "Braille math code for refreshable displays:"
-msgstr ""
+msgstr "Matematikai Braille-kód a Braille-kijelzőkhöz:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how braille dots should be modified when navigating/selecting subexprs
 msgid "Highlight with dots 7 && 8 the current nav node:"
-msgstr ""
+msgstr "Az aktuális navigációs elem kiemelése a 7-es && 8-as ponttal:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: options for using dots 7 and 8:
@@ -331,29 +379,34 @@ msgstr "OK"
 msgid "Cancel"
 msgstr "Mégse"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: dialog "apply" button
 msgid "Apply"
-msgstr ""
+msgstr "Alkalmaz"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: button to reset all the preferences to their default values
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Alapértelmezések visszaállítása"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/hu).
 #. Translators: button to bring up a help page
 msgid "Help"
 msgstr "Súgó"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this show up in the NVDA preferences dialog. It opens the MathCAT preferences dialog
 msgid "&MathCAT Settings..."
-msgstr ""
+msgstr "&MathCAT beállítások..."
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Add-on summary, usually the user visible name of the addon.
 #. Translators: Summary for this add-on
 #. to be shown on installation and add-on information found in Add-ons Manager.
 msgid "MathCAT: speech and braille from MathML"
-msgstr ""
+msgstr "MathCAT: beszéd és Braille MathML-ből"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 msgid ""
 "MathCAT is a replacement for MathPlayer which has been discontinued.\n"
@@ -371,3 +424,17 @@ msgid ""
 "ASCIIMath and LaTeX math markup.\n"
 "        Other language and braille code translations are in progress."
 msgstr ""
+"A MathCAT a már nem fejlesztett MathPlayer helyettesítője.\n"
+"        Beszédet és Braille-t biztosít, és támogatja a MathPlayer három "
+"navigációs módját is.\n"
+"        A támogatott nyelvek: kínai (egyszerűsített), kínai (hagyományos), "
+"angol, finn,\n"
+"        francia, német, görög, magyar, indonéz, japán, norvég, perzsa, "
+"lengyel,\n"
+"        portugál (brazil), orosz, spanyol, svéd és vietnámi.\n"
+"        A támogatott Braille-kódok: Nemeth, UEB Technical, CMU (spanyol/"
+"portugál),\n"
+"        valamint a francia, orosz, svéd és vietnámi Braille-kódszabványok.\n"
+"        Támogatottak továbbá a német/osztrák Braille-kódszabványok az "
+"ASCIIMath és LaTeX matematikai jelölésekhez.\n"
+"        További nyelvek és Braille-kódok fordítása folyamatban van."
