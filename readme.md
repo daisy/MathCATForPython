@@ -122,7 +122,6 @@ These are the changes since version 0.7.7.
 
 ##### Internals
 
-* The text-to-speech option was removed from the core library, because a library it used had a security problem.
 * Many internal clean-ups and dependency updates.
 
 ##### Docs
