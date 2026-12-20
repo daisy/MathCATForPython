@@ -12,13 +12,26 @@ NVDA needs plain version numbers.
 
 ### User-facing highlights
 
-| Area | Since 0.7.7 |
-| ---- | ----------- |
-| Speech | New languages: **Japanese**, **Simplified Chinese** and **Persian**. Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**. Units and currencies are recognized and spoken much better. Long division and stacked addition/subtraction are spoken in every language. |
-| Braille | Many **Nemeth** fixes, checked against the 2022 Nemeth code examples; **UEB** updated to the latest Guidance for Technical Material (GTM); much better **CMU** coverage; script letters fixed in every braille code |
-| Navigation | Systems of equations are navigated one equation at a time; things that say nothing are skipped; long division and stacked arithmetic can be navigated by digit, row and column |
-| NVDA addon | **Language: Auto** now finds the language for each expression; the math braille is updated in place; released on NVDA's **beta** channel |
-| Reliability | Very large or deeply nested math can no longer make MathCAT hang |
+* **Speech**
+  * New languages: **Japanese**, **Simplified Chinese** and **Persian**
+  * Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**
+  * Units and currencies are recognized and spoken much better
+  * Long division and stacked addition/subtraction are spoken in every language
+* **Braille**
+  * Many **Nemeth** fixes, checked against the 2022 Nemeth code examples
+  * **UEB** updated to the latest Guidance for Technical Material (GTM)
+  * Much better **CMU** coverage
+  * Script letters fixed in every braille code
+* **Navigation**
+  * Systems of equations are navigated one equation at a time
+  * Things that say nothing are skipped
+  * Long division and stacked arithmetic can be navigated by digit, row and column
+* **NVDA addon**
+  * **Language: Auto** now finds the language for each expression
+  * The math braille is updated in place
+  * Released on NVDA's **beta** channel
+* **Reliability**
+  * Very large or deeply nested math can no longer make MathCAT hang
 
 ### Speech (all languages)
 

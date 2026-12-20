@@ -43,13 +43,26 @@ These are the changes since version 0.7.7.
 
 #### User-facing highlights
 
-| Area | Since 0.7.7 |
-| ---- | ----------- |
-| Speech | New languages: **Japanese**, **Simplified Chinese** and **Persian**. Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**. Units and currencies are recognized and spoken much better. Long division and stacked addition/subtraction are spoken in every language. |
-| Braille | Many **Nemeth** fixes, checked against the 2022 Nemeth code examples; **UEB** updated to the latest Guidance for Technical Material (GTM); much better **CMU** coverage; script letters fixed in every braille code |
-| Navigation | Systems of equations are navigated one equation at a time; things that say nothing are skipped; long division and stacked arithmetic can be navigated by digit, row and column |
-| NVDA addon | **Language: Auto** now finds the language for each expression; the math braille is updated in place; released on NVDA's **beta** channel |
-| Reliability | Very large or deeply nested math can no longer make MathCAT hang |
+* **Speech**
+  * New languages: **Japanese**, **Simplified Chinese** and **Persian**
+  * Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**
+  * Units and currencies are recognized and spoken much better
+  * Long division and stacked addition/subtraction are spoken in every language
+* **Braille**
+  * Many **Nemeth** fixes, checked against the 2022 Nemeth code examples
+  * **UEB** updated to the latest Guidance for Technical Material (GTM)
+  * Much better **CMU** coverage
+  * Script letters fixed in every braille code
+* **Navigation**
+  * Systems of equations are navigated one equation at a time
+  * Things that say nothing are skipped
+  * Long division and stacked arithmetic can be navigated by digit, row and column
+* **NVDA addon**
+  * **Language: Auto** now finds the language for each expression
+  * The math braille is updated in place
+  * Released on NVDA's **beta** channel
+* **Reliability**
+  * Very large or deeply nested math can no longer make MathCAT hang
 
 #### Details
 
@@ -133,14 +146,40 @@ These are the changes since version 0.7.7.
 
 #### User-facing highlights
 
-| Area | Since 0.7.5 |
-| ---- | ----------- |
-| NVDA addon | **Single universal addon** with both 32- and 64-bit binaries; **new logo** with hi-DPI rendering, dark-mode contrast pill, and **rules-engine version label**; last tested on **NVDA 2026.2** |
-| Languages | New: Greek, French, Hungarian, Polish, Russian, **Brazilian Portuguese**; improvements German, Norwegian, Swedish, Traditional Chinese; translated navigation rules; column/row separator announcements |
-| Braille | New: Russian, **French braille**; major **UEB** BANA/ICEB updates; Nemeth 2022-ish fixes; Nemeth **⋄** fix; LaTeX italic Greek (`\mathmit` removed); unicode ranges; `BrailleCode` refactor |
-| Content | Augmented matrices; chemistry (atomic-number scoring, arc-like symbols); multi-line script positions; currency/mtext cleanup; SSML fix; `uptack` → “perpendicular” |
-| Packaging | **Minified `Rules-minimized.zip`**; unified Rust rules packaging for CI, include-zip, and releases |
-| Quality | Fuzzing; better errors; dual `no-unsafe` CI track; CI on all branches and PRs; navigation-braille fix on `no-unsafe`; `zip` 9 security update |
+* **NVDA addon**
+  * **Single universal addon** with both 32- and 64-bit binaries
+  * A **new logo** with hi-DPI rendering, dark-mode contrast pill, and **rules-engine version label**
+  * Last tested on **NVDA 2026.2**
+* **Languages**
+  * New: Greek, French, Hungarian, Polish, Russian, **Brazilian Portuguese**
+  * Improvements German, Norwegian, Swedish, Traditional Chinese
+  * Translated navigation rules
+  * Column/row separator announcements
+* **Braille**
+  * New: Russian, **French braille**
+  * Major **UEB** BANA/ICEB updates
+  * Nemeth 2022-ish fixes
+  * Nemeth **⋄** fix
+  * LaTeX italic Greek (`\mathmit` removed)
+  * Unicode ranges
+  * `BrailleCode` refactor
+* **Content**
+  * Augmented matrices
+  * Chemistry (atomic-number scoring, arc-like symbols)
+  * Multi-line script positions
+  * Currency/mtext cleanup
+  * SSML fix
+  * `uptack` → “perpendicular”
+* **Packaging**
+  * **Minified `Rules-minimized.zip`**
+  * Unified Rust rules packaging for CI, include-zip, and releases
+* **Quality**
+  * Fuzzing
+  * Better errors
+  * Dual `no-unsafe` CI track
+  * CI on all branches and PRs
+  * Navigation-braille fix on `no-unsafe`
+  * `zip` 9 security update
 
 #### Details
 
