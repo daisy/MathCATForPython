@@ -1,24 +1,14 @@
 # MathCAT 0.7.9-rc.1 -- release candidate
 
-> **These notes were written with AI help (Claude) from the MathCAT pull requests and
-> the 0.7.9-beta.1 notes.** The pull requests in [daisy/MathCAT](https://github.com/daisy/MathCAT)
+> **These notes were written with AI help (Claude) from the MathCAT pull requests
+> merged since 0.7.7.** The pull requests in [daisy/MathCAT](https://github.com/daisy/MathCAT)
 > are the source of truth.
 
 This release candidate builds against MathCAT's `rc-0.7.9` branch (MathCAT version
 `0.7.9-rc.1`). In NVDA it is add-on version **0.7.9** on the **beta** channel, because
 NVDA needs plain version numbers.
 
-## What changed since 0.7.9-beta.1
-
-* **Persian** — new language: speech and navigation.
-* **Congruences** — "a ≡ b (mod n)" and "a ≡ b mod n" are spoken as congruences in many languages, and "mod" is spaced correctly in LaTeX, ASCIIMath, CMU and Swedish braille.
-* **Language updates** — Japanese (US customary units, set and trig names, equilibrium arrows), Spanish (decimal separator said as a word, "módulo", names in the arrow and operator blocks), Russian (repeating decimals, derivatives, one-sided limits, currencies, chemistry), Polish, Swedish, Norwegian and Hungarian.
-* **Braille** — Nemeth checked against the 2022 code examples; UEB checked against GTM 1.7, BANA 2026 and GTM Section 3 (2018 update); CMU gets "/" as "such that", ordinals, abbreviated forms, negated relations, aleph and the universal set.
-* **Navigation** — switching to Character mode keeps your place; a new expression clears the placemarkers; the braille highlight is right for nodes made by an intent and for table row separators.
-* **Fixes** — SAPI 5 pause tags; every equilibrium arrow is spoken in chemistry; an intent with no arguments on an `mrow` is treated as a single item; Language: Auto decides "/" means "such that" from the detected language, and switching languages that share rule files is faster.
-* **NVDA add-on** — Language: Auto finds the language for each expression; the math braille region is updated in place.
-
-## Everything since 0.7.7
+## What's changed since 0.7.7
 
 ### User-facing highlights
 
