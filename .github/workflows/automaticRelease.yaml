@@ -37,16 +37,21 @@ jobs:
         fi
         git commit -m "Update translations"
         git push --force origin "$SYNC_BRANCH"
-        if [ -z "$(gh pr list --head "$SYNC_BRANCH" --base main --state open --json number --jq '.[].number')" ]; then
-          gh pr create --base main --head "$SYNC_BRANCH" --title "Update translations" \
-            --body "Translations from the NVDA add-on translation repository (nvdaaddons/MathCAT, branch stable)."
+        PR=$(gh pr list --head "$SYNC_BRANCH" --base main --state open --json url --jq '.[0].url // empty')
+        if [ -z "$PR" ]; then
+          PR=$(gh pr create --base main --head "$SYNC_BRANCH" --title "Update translations" \
+            --body "Translations from the NVDA add-on translation repository (nvdaaddons/MathCAT, branch stable).")
         fi
-        # GitHub may still be working out whether a new pull request can be merged; try a few times
+        # Merge by URL and without --delete-branch: either would make gh switch the local checkout,
+        # which fails because the working tree still has main's copies of the translated files.
+        # GitHub may still be working out whether a new pull request can be merged, so try a few times.
         for i in 1 2 3; do
-          gh pr merge "$SYNC_BRANCH" --squash --delete-branch && exit 0
+          if gh pr merge "$PR" --squash; then break; fi
+          if [ "$(gh pr view "$PR" --json state --jq .state)" = MERGED ]; then break; fi
+          if [ "$i" = 3 ]; then exit 1; fi
           sleep 15
         done
-        exit 1
+        git push origin --delete "$SYNC_BRANCH" || true
 
   zip-rules:
     name: zip up the rules directory
