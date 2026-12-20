@@ -1,22 +1,24 @@
 # MathCAT
 
 * Author: Neil Soiffer
-* NVDA compatibility: 2025.1 or later (switching to a more modern Python makes it incompatible with earlier versions of NVDA) for 32 bit NVDA versions; 2026.1 for 64 bit NVDA versions.
-* Download [stable version][1]
+* NVDA compatibility: 2025.1 or later. One add-on works with both 32-bit and 64-bit NVDA.
+* Download [stable version (0.7.7)][1]
+* Download [release candidate (0.7.9-rc.1)][2]
 
 MathCAT replaces MathPlayer because MathPlayer is no longer supported. MathCAT generates speech and braille from MathML. The speech for math produced by MathCAT is enhanced with prosody so that it sounds more natural. The speech can be navigated in three modes using the same commands as MathPlayer. In addition, the navigation node is indicated on a braille display.
 
-The supported languages are: Chinese (Traditional), English, Finnish, French,
-German, Greek, Hungarian, Indonesian, Norwegian, Polish, Russian, Spanish, Swedish, and Vietnamese.
+The supported languages are: Chinese (Simplified), Chinese (Traditional), English, Finnish,
+French, German, Greek, Hungarian, Indonesian, Japanese, Norwegian, Persian, Polish,
+Portuguese (Brazilian), Russian, Spanish, Swedish, and Vietnamese.
 
 The supported braille codes are: Nemeth, UEB Technical, CMU (Spanish/Portuguese),
-Russian, Swedish, and Vietnamese braille code standards.
+French, Russian, Swedish, and Vietnamese braille code standards.
 Also supported are the German/Austrian braille code standards for ASCIIMath and LaTeX math markup.
 
 Other language and braille code translations are in progress.
 
 MathCAT has a number of configuration options that control speech, navigation, and braille.
-Many of these can be set in the MathCAT settings dialog (found NVDA Preferences menu).
+Many of these can be set in the MathCAT settings dialog (found in the NVDA Preferences menu).
 For more information on these settings, see the [MathCAT documentation](https://nsoiffer.github.io/MathCAT/users.html).
 The documentation includes a link to [a table listing all of the navigation commands in MathCAT](https://nsoiffer.github.io/MathCAT/nav-commands.html).
 
@@ -35,9 +37,98 @@ Who should NOT use MathCAT:
 
 ## MathCAT Update Log
 
-### Version v0.7.6-rc.6
+### Version 0.7.9 (release candidate 1)
 
-## User-facing highlights
+These are the changes since version 0.7.7.
+
+#### User-facing highlights
+
+| Area | Since 0.7.7 |
+| ---- | ----------- |
+| Speech | New languages: **Japanese**, **Simplified Chinese** and **Persian**. Big updates to **Spanish**, **Norwegian**, **Russian**, **Polish**, **Hungarian** and **Swedish**. Long division and stacked addition/subtraction are spoken in every language. Congruences such as "a ≡ b (mod n)" are spoken as congruences |
+| Braille | Many **Nemeth** fixes, checked against the 2022 Nemeth code examples; **UEB** updated to the latest Guidance for Technical Material (GTM); much better **CMU** coverage; script letters fixed in every braille code |
+| Navigation | Systems of equations are navigated one equation at a time; things that say nothing are skipped; long division and stacked arithmetic can be navigated by digit, row and column |
+| NVDA addon | **Language: Auto** now finds the language for each expression; the math braille is updated in place; released on NVDA's **beta** channel |
+| Reliability | Very large or deeply nested math can no longer make MathCAT hang |
+
+#### Details
+
+##### Speech (all languages)
+
+* **Elementary math** — long division and stacked addition, subtraction and multiplication (`mstack` and `mlongdiv`) are spoken, with carries, borrows and repeating decimals.
+* **Congruences** — "a ≡ b (mod n)" and "a ≡ b mod n" are spoken as congruences ("a is congruent to b modulo n").
+* **Inverse functions** — f⁻¹(x) is read as an inverse function for any function name. "arc" is only said for trig functions, so "arc f" and "arc the log of x" are gone.
+* **Functions** — (g/f)(x) and (fg)(x) are read as a function applied to x. ISO names such as arsinh are read like arcsinh.
+* **Units** — no extra "times" before a unit, so "(1.2 ± 0.1) m" no longer says "times metres".
+* **Scripts** — when there is only one pair of scripts before or after the base, an empty script is no longer read as "none".
+* **Italic h** — read as "h", not as the Planck constant.
+* **Chemistry** — every equilibrium arrow is spoken, including the new Unicode 17 arrows and the ones MathJax 4 makes; "(ac)" is recognized as aqueous in Spanish and Portuguese.
+* **Tables** — the number of rows and columns comes from the table itself, so row labels are not counted as a column.
+* **SAPI 5 voices** — pause tags are now correct, which fixes speech problems with some SAPI 5 voices.
+* **Language: Auto** — the detected language is used for language-specific choices, such as whether "/" means "such that"; switching between languages that share rule files is faster.
+
+##### Speech (by language)
+
+* **Persian** — new: speech and navigation for ClearSpeak and SimpleSpeak, with Persian and Arabic-Indic digits.
+* **Japanese** — new: speech reviewed for the Open JTalk voice; elementary math, calculus, Roman numerals, units (including US customary units), set names and trig names.
+* **Simplified Chinese** — new: complete speech and navigation, using Mainland terms.
+* **English** — "!!" is "double factorial"; unfenced tables no longer say "comma" between rows; "1 columns" is now "1 column"; the AM and PM symbols are read as "am" and "pm"; derivatives, partial derivatives and other calculus are read better.
+* **Spanish** — a large update: units and currencies ("$" is "peso"), ordinals and fractions, dates and times, chemistry, function names used in the CMU, "de el" becomes "del", the decimal separator is said as a word ("1 coma 5"), and "mod" is "módulo".
+* **Norwegian** — a large update: units and currencies, matrix row and column separators, calculus and derivatives.
+* **Russian** — the Russian rules were merged and extended: calculus, repeating decimals such as 0,58(003), one-sided limits, currencies, chemistry, and the letter ё.
+* **Polish** — derivatives, repeating decimals, tables, and the ClearSpeak functions setting.
+* **Hungarian** — brought up to date with English: elementary math, calculus, congruences and units.
+* **Swedish** — most rule files updated; a crash was fixed.
+* **French** — navigation rules reviewed.
+* **Chinese (Traditional)** — inverse functions are read as inverse functions.
+* **Vietnamese** — units after a number are read correctly.
+
+##### Navigation
+
+* Each language's navigation words now come from one shared set of navigation rules.
+* A system of equations is navigated one equation at a time, and zooming into an aligned equation goes one level at a time.
+* Things that say nothing (such as invisible operators) are skipped when zooming and moving.
+* In Simple mode, zooming into a table row no longer says the column twice.
+* Switching to Character mode keeps your place; the second press of "toggle speech mode" turns speech back on; a new expression clears the placemarkers.
+* The braille highlight follows the navigation node more accurately.
+
+##### Braille
+
+* **Nemeth** — checked against the 2022 Nemeth code examples (characters, units and abbreviations, omissions, print spaces, negated signs); bold signs, styled letters (Greek, Russian, italic, Fraktur) and arrows are fixed.
+* **UEB** — updated to GTM Section 3 (2018 update), GTM 1.7 and BANA 2026 guidance: where grade 1 indicators go, the ellipsis, arrows, and script letters.
+* **CMU** — many additions: a space between a number and its unit, more symbols (angles, °C, negated relations, aleph, the universal set), ordinals, "/" as "such that", and abbreviated forms.
+* **Script letters** — fixed in Vietnamese, French, CMU, Russian and Swedish braille (some came out as hex codes).
+* **Russian** — spaces become braille blanks.
+* **LaTeX and ASCIIMath** — chemistry scripts such as H₂O and Na⁺ are written correctly, and "mod" is spaced from its operands.
+* An undefined character is written as `\xhhhh`.
+
+##### NVDA addon (MathCATForPython)
+
+* **Language: Auto** — finds the language for each expression. Before, every expression used the language of the first one.
+* **Braille** — the math braille region is updated in place instead of adding a copy.
+* **Beta channel** — release candidates are on NVDA's beta channel. NVDA needs plain version numbers, so this release candidate is version 0.7.9.
+
+##### Reliability and canonicalization
+
+* Very large or deeply nested math could make MathCAT take an extremely long time. Speech and braille are now limited relative to the size of the MathML, and chemistry recognition no longer slows down on deeply nested math.
+* "∣" (`\mid`) is read as "|" in set builders and in P(A ∣ B).
+* Function names such as "mcd" are no longer read as Roman numerals; "Fe^{III}" reads "3".
+* A prime with an author intent, a ":" in a time, and "arc" followed by a trig name are handled correctly.
+* Vector arrows from KaTeX are recognized as vectors.
+
+##### Internals
+
+* The text-to-speech option was removed from the core library, because a library it used had a security problem.
+* Many internal clean-ups and dependency updates.
+
+##### Docs
+
+* The Pitch preferences are documented correctly (a percentage change, default 0).
+* Translators can mark entries as unverified or verified, and can define contractions such as Spanish "del".
+
+### Version 0.7.7
+
+#### User-facing highlights
 
 | Area | Since 0.7.5 |
 | ---- | ----------- |
@@ -48,16 +139,16 @@ Who should NOT use MathCAT:
 | Packaging | **Minified `Rules-minimized.zip`**; unified Rust rules packaging for CI, include-zip, and releases |
 | Quality | Fuzzing; better errors; dual `no-unsafe` CI track; CI on all branches and PRs; navigation-braille fix on `no-unsafe`; `zip` 9 security update |
 
-## Details
+#### Details
 
-### NVDA addon (MathCATForPython)
+##### NVDA addon (MathCATForPython)
 
 * **Single addon build** — one `.nvda-addon` ships both `libmathcat_py_x86.pyd` and `libmathcat_py_x64.pyd`; a bitness-aware loader picks the correct binary at runtime (#108)
 * **Preferences dialog** — new MathCAT logo artwork; sharp hi-DPI rendering via `BitmapBundle`; light rounded pill behind the logo on dark backgrounds; **MathCAT rules-engine version** shown below the logo (#109)
 * **Compatibility** — `addon_lastTestedNVDAVersion` updated to **2026.2**
 * **CI / release workflow** — automatic builds and pre-releases on all branches (not just `main`); per-branch release tags; consolidated `build-addon` job; l10n sync remains main-only and no longer blocks builds on feature/release branches
 
-### Languages & speech
+##### Languages & speech
 
 * **Polish (`pl`)** — new; unit plurals and case (e.g. “62 mile na godzinę”, “2 sekundy”, “2 lata”); augmented matrices say “separator” for the vertical bar
 * **French (`fr`)** — new
@@ -74,7 +165,7 @@ Who should NOT use MathCAT:
 * **Cross-language** — column and row **separator announcements** in matrices/tables (#679); **multi-line script positions** (mtable or nested munder/mover) separated by commas; **`uptack` (`⊥`)** speaks as “perpendicular” (#330); non-terse **square root** speech restored (#668); **`lg`** recognized as ASCIIMath function; better speech for missing/parse-error characters
 * **Intent** — inference tweaks; `definitions.yaml` uses `:` for argument glue and `|` for verbosity, with the function-application word in `FunctionApplicationWord`; intents aligned to core concepts with tests
 
-### Braille
+##### Braille
 
 * **Russian** — new
 * **French braille** — new braille code with rules, unicode tables, and chemistry tests (initial release; some open questions remain)
@@ -91,7 +182,7 @@ Who should NOT use MathCAT:
 * Table-related braille/rules work
 * Remove incomplete **ASCIIMath-fi** packaging that broke builds
 
-### Canonicalization, chemistry, robustness
+##### Canonicalization, chemistry, robustness
 
 * Chemistry — mmultiscripts/scripts merge, atomic-number scoring and lookup table, chem-element intent/heuristics, chem test fixes; prescripts matching atomic number boost chemistry detection; primes on chem symbols (e.g. `R'`) no longer rejected
 * **Arc-like symbols** — merge under restricted conditions (#698); arc look-alike chars fixed after canonicalization change
@@ -102,7 +193,7 @@ Who should NOT use MathCAT:
 * **SSML** — stopped incorrectly escaping SSML (#585)
 * **Navigation braille (`no-unsafe`)** — the focused node is copied into the temporary document, so navigation braille no longer panics or attaches the wrong node (#827)
 
-### Internals
+##### Internals
 
 * Rust **edition 2024**; `lazy_static` → **`LazyLock`**; API cleanups (`AsRef<str>`, etc.)
 * **anyhow** instead of error-chain
@@ -115,12 +206,12 @@ Who should NOT use MathCAT:
 * Parallel tests — serialized rules unzip/YAML reads to avoid races
 * Duplicate English `unicode-full.yaml` entries that repeated `unicode.yaml` were removed
 
-### Docs
+##### Docs
 
 * README / product-page copy; AT notes (JAWS, Orca, Kurzweil, etc.)
 * User guides / translators’ guide work; example HTML for translator testing
 * New logo with hi-DPI rendering, dark-mode contrast pill on many pages.
-* User guide and translator’s guide revisions; updated acknowledgements (Greek translators, Math4VIP for German); project URLs moved to the DAISY org (#732); MathCAGT demo link in developer docs
+* User guide and translator’s guide revisions; updated acknowledgements (Greek translators, Math4VIP for German); project URLs moved to the DAISY org (#732); MathCAT demo link in developer docs
 
 ### Version 0.7.5
 
@@ -362,17 +453,20 @@ Note: there is now an option to get Vietnam's braille standard as braille output
 
 How to set up your developer environment:
 
-1. Install Python 3.11 (32-bit).
+1. Install Python 3.13 (64-bit) for NVDA 2026, or Python 3.11 (32-bit) for NVDA 2025.
 1. Set up your virtual environment.
     * `python -m venv .venv`
 1. Install python dependencies to `.venv`.
     * Activate the virtual environment
     `.venv\Scripts\activate`
     * Install lint dependencies
-    `pip install ruff==0.8.1 pre-commit==4.0.1 pyright==1.1.396`
+    `pip install ruff pre-commit pyright` (see `pyproject.toml` for the settings used)
 1. Import NVDA code.
     * NVDA source code needs to be discoverable to get type hints, namespace resolution, code completion, and other IDE hints.
     * The relative path `../nvda/source` is included in the pyright configuration in `pyproject.toml`.
     * The [NVDA repository](https://github.com/nvaccess/nvda) should be cloned into the same parent directory.
     i.e. as a sibling to this repository.
     Alternatively, update `../nvda/source` in `pyproject.toml` to another location where the NVDA repository has been cloned.
+
+[1]: https://github.com/daisy/MathCATForPython/releases/download/V0.7.7/MathCAT-0.7.7.nvda-addon
+[2]: https://github.com/daisy/MathCATForPython/releases/download/rc-0.7.9/MathCAT-0.7.9.nvda-addon

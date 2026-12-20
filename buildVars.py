@@ -26,15 +26,16 @@ addon_info = {
         # Translators: Long description to be shown for this add-on on add-on information from add-ons manager
         """MathCAT is a replacement for MathPlayer which has been discontinued.
         It provides speech and braille support, and also supports MathPlayer's three modes of navigation.
-        The supported languages are: Chinese (Traditional), English, Finnish, French,
-        German, Greek, Hungarian, Indonesian, Norwegian, Polish, Russian, Spanish, Swedish, and Vietnamese.
+        The supported languages are: Chinese (Simplified), Chinese (Traditional), English, Finnish,
+        French, German, Greek, Hungarian, Indonesian, Japanese, Norwegian, Persian, Polish,
+        Portuguese (Brazilian), Russian, Spanish, Swedish, and Vietnamese.
         The supported braille codes are: Nemeth, UEB Technical, CMU (Spanish/Portuguese),
-        Russian, Swedish, and Vietnamese braille code standards.
+        French, Russian, Swedish, and Vietnamese braille code standards.
         Also supported are the German/Austrian braille code standards for ASCIIMath and LaTeX math markup.
         Other language and braille code translations are in progress.""",
     ),
     # version
-    "addon_version": "0.7.6",
+    "addon_version": "0.7.9",
     # Author(s)
     "addon_author": "Neil Soiffer <soiffer@alum.mit.edu>",
     # URL for the add-on documentation support
@@ -50,7 +51,7 @@ addon_info = {
     # Add-on update channel (default is None, denoting stable releases,
     # and for development releases, use "dev".)
     # Do not change unless you know what you are doing!
-    "addon_updateChannel": "dev",
+    "addon_updateChannel": "beta",
     # Add-on license such as GPL 2
     "addon_license": "MIT and GPL 2",
     # URL for the license document the ad-on is licensed under
