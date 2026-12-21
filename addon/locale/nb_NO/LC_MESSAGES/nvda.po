@@ -15,9 +15,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in starting navigation of math: see NVDA error log for details"
 msgstr ""
+"Feil ved start av navigering i matematikk. Se NVDA-feilloggen for detaljer"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: this message directs users to look in the log file
@@ -26,9 +28,10 @@ msgstr ""
 "Feil ved visning av matematikk på punktskrift. Se NVDA-feilloggen for "
 "detaljer"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in navigating math: see NVDA error log for details"
-msgstr ""
+msgstr "Feil ved navigering i matematikk. Se NVDA-feilloggen for detaljer"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: Message to be announced during Keyboard Help
@@ -45,37 +48,46 @@ msgstr "Utklippstavle"
 msgid "copy as "
 msgstr "kopier som "
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "unable to copy math: see NVDA error log for details"
-msgstr ""
+msgstr "Kunne ikke kopiere matematikk. Se NVDA-feilloggen for detaljer"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "MathCAT initialization failed: see NVDA error log for details"
-msgstr ""
+msgstr "Oppstart av MathCAT mislyktes. Se NVDA-feilloggen for detaljer"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Illegal MathML found: see NVDA error log for details"
-msgstr ""
+msgstr "Fant ugyldig MathML. Se NVDA-feilloggen for detaljer"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in speaking math: see NVDA error log for details"
-msgstr ""
+msgstr "Feil ved opplesing av matematikk. Se NVDA-feilloggen for detaljer"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: shows the version of the MathCAT rules engine, e.g. "Version 0.5.14"
 #, python-brace-format
 msgid "Version {version}"
-msgstr ""
+msgstr "Versjon {version}"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: menu item -- use the language of the voice chosen in the NVDA speech settings dialog
 #. "Auto" == "Automatic" -- other items in menu are "English (en)", etc., so this matches that style
 msgid "Use Voice's Language (Auto)"
-msgstr ""
+msgstr "Bruk stemmens språk (automatisk)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the square root of x squared plus y squared"
 msgid ""
 "<prosody rate='XXX%'>the square root of x squared plus y squared</prosody>"
 msgstr ""
+"<prosody rate='XXX%'>kvadratroten av x i andre pluss y i andre</prosody>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the fraction with numerator"
 #. and other parts NOT inside '<.../>',
 #, python-brace-format
@@ -95,14 +107,26 @@ msgid ""
 "<break time='{pause_factor_600}ms'/>end fraction <break "
 "time='{pause_factor_150}ms'/>"
 msgstr ""
+"<prosody rate='{rate}%'>brøken med teller <break time='{pause_factor_300}ms'/"
+"> <mark name='M63i335o-4'/> <say-as interpret-as='characters'>x</say-as> "
+"opphøyd i <mark name='M63i335o-5'/> <say-as interpret-as='characters'>n</say-"
+"as> <break time='{pause_factor_128}ms'/> <mark name='M63i335o-6'/> pluss "
+"<mark name='M63i335o-7'/>1 <break time='{pause_factor_300}ms'/> og nevner "
+"<mark name='M63i335o-10'/> <say-as interpret-as='characters'>x</say-as> "
+"opphøyd i <mark name='M63i335o-11'/> <say-as interpret-as='characters'>n</"
+"say-as> <break time='{pause_factor_128}ms'/> <mark name='M63i335o-12'/> "
+"minus <mark name='M63i335o-13'/>1 <break time='{pause_factor_600}ms'/>slutt "
+"brøk <break time='{pause_factor_150}ms'/>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: title for MathCAT preferences dialog
 msgid "MathCAT Preferences"
-msgstr ""
+msgstr "MathCAT-innstillinger"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: A heading that labels three navigation pane tab names in the MathCAT dialog
 msgid "Categories:"
-msgstr ""
+msgstr "Kategorier:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
@@ -120,9 +144,10 @@ msgstr "Navigasjon"
 msgid "Braille"
 msgstr "Punktskrift"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is the text label for whom to target the speech for (options are below)
 msgid "Generate speech for:"
-msgstr ""
+msgstr "Lag tale for:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: these are the categories of impairments that MathCAT supports
@@ -150,9 +175,10 @@ msgstr "Språk:"
 msgid "Decimal separator for numbers:"
 msgstr "Desimalskilletegn for tall:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: options for decimal separator -- "Auto" = automatically pick the choice based on the language
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: options for decimal separator -- "Custom" = user sets it
@@ -188,30 +214,35 @@ msgstr "Middels"
 msgid "Verbose"
 msgstr "Detaljert"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies a percentage of the normal speech rate that should be used for math
 msgid "Relative speech rate:"
-msgstr ""
+msgstr "Relativ talehastighet:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies relative factor to increase or decrease pauses in the math speech
 msgid "Pause factor:"
-msgstr ""
+msgstr "Pausefaktor:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for check box controling a beep sound
 msgid "Make a sound when starting/ending math speech"
-msgstr ""
+msgstr "Spill av en lyd ved start og slutt av matematisk tale"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify a subject area (Geometry, Calculus, ...)
 msgid "Subject area to be used when it cannot be determined automatically:"
-msgstr ""
+msgstr "Fagområde som brukes når det ikke kan bestemmes automatisk:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: a generic (non-specific) math subject area
 msgid "General"
 msgstr "Generelt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how verbose/terse the speech should be
 msgid "Speech for chemical formulas:"
-msgstr ""
+msgstr "Tale for kjemiske formler:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: values for chemistry options with example speech in parenthesis
@@ -223,9 +254,10 @@ msgstr "Stav (H 2 O)"
 msgid "Off (H sub 2 O)"
 msgstr "Av (H senket 2 O)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify one of three modes use to navigate math expressions
 msgid "Navigation mode to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "Navigasjonsmodus ved start av navigering i en ligning:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: names of different modes of navigation. "Enhanced" mode understands math structure
@@ -242,35 +274,41 @@ msgstr "Enkelt"
 msgid "Character"
 msgstr "Symbolmodus"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the navigation mode should be preserved
 msgid "Reset navigation mode on entry to an expression"
-msgstr ""
+msgstr "Tilbakestill navigasjonsmodus ved inngang til et uttrykk"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether the expression is spoken or described (an overview)
 msgid "Navigation speech to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "Tale ved start av navigering i en ligning:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: "Speak" the expression after moving to it
 msgid "Speak"
 msgstr "Les opp"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: "Describe" the expression after moving to it ("overview is a synonym")
 msgid "Describe/overview"
-msgstr ""
+msgstr "Beskriv/oversikt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the speak vs overview reading should be ignored
 msgid "Reset navigation speech on entry to an expression"
-msgstr ""
+msgstr "Tilbakestill navigasjonstale ved inngang til et uttrykk"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether arrow keys move out of fractions, etc.,
 #. or whether you have to manually back out of the fraction, etc.
 msgid "Automatic zoom out of 2D notations"
-msgstr ""
+msgstr "Zoom automatisk ut av todimensjonale notasjoner"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether you want a terse or verbose reading of navigation commands
 msgid "Speech amount for navigation:"
-msgstr ""
+msgstr "Mengde tale ved navigering:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: label for pull down to specify how math will be copied to the clipboard
@@ -292,13 +330,15 @@ msgstr "LaTeX"
 msgid "ASCIIMath"
 msgstr "ASCIIMath"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify which braille code to use
 msgid "Braille math code for refreshable displays:"
-msgstr ""
+msgstr "Matematisk punktskriftkode for leselister:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how braille dots should be modified when navigating/selecting subexprs
 msgid "Highlight with dots 7 && 8 the current nav node:"
-msgstr ""
+msgstr "Uthev gjeldende navigasjonsnode med punkt 7 && 8:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: options for using dots 7 and 8:
@@ -331,29 +371,34 @@ msgstr "OK"
 msgid "Cancel"
 msgstr "Avbryt"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: dialog "apply" button
 msgid "Apply"
-msgstr ""
+msgstr "Bruk"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: button to reset all the preferences to their default values
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Tilbakestill til standard"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/nb_NO).
 #. Translators: button to bring up a help page
 msgid "Help"
 msgstr "Hjelp"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this show up in the NVDA preferences dialog. It opens the MathCAT preferences dialog
 msgid "&MathCAT Settings..."
-msgstr ""
+msgstr "&MathCAT-innstillinger..."
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Add-on summary, usually the user visible name of the addon.
 #. Translators: Summary for this add-on
 #. to be shown on installation and add-on information found in Add-ons Manager.
 msgid "MathCAT: speech and braille from MathML"
-msgstr ""
+msgstr "MathCAT: tale og punktskrift fra MathML"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 msgid ""
 "MathCAT is a replacement for MathPlayer which has been discontinued.\n"
@@ -371,3 +416,18 @@ msgid ""
 "ASCIIMath and LaTeX math markup.\n"
 "        Other language and braille code translations are in progress."
 msgstr ""
+"MathCAT erstatter MathPlayer, som ikke lenger utvikles.\n"
+"        Det gir tale og punktskrift, og støtter også MathPlayers tre "
+"navigasjonsmoduser.\n"
+"        Språkene som støttes er: kinesisk (forenklet), kinesisk "
+"(tradisjonell), engelsk, finsk,\n"
+"        fransk, tysk, gresk, ungarsk, indonesisk, japansk, norsk, persisk, "
+"polsk,\n"
+"        portugisisk (brasiliansk), russisk, spansk, svensk og vietnamesisk.\n"
+"        Punktskriftkodene som støttes er: Nemeth, UEB Technical, CMU (spansk/"
+"portugisisk),\n"
+"        samt franske, russiske, svenske og vietnamesiske "
+"punktskriftstandarder.\n"
+"        De tyske/østerrikske punktskriftstandardene for ASCIIMath- og LaTeX-"
+"matematikk støttes også.\n"
+"        Oversettelser til andre språk og punktskriftkoder er under arbeid."

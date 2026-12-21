@@ -15,18 +15,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in starting navigation of math: see NVDA error log for details"
 msgstr ""
+"数式ナビゲーションの開始時のエラー: 詳細は NVDA のログを参照してください。"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: this message directs users to look in the log file
 msgid "Error in brailling math: see NVDA error log for details"
 msgstr "数式点字のエラー: 詳細は NVDA のログを参照してください。"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in navigating math: see NVDA error log for details"
-msgstr ""
+msgstr "数式ナビゲーションのエラー: 詳細は NVDA のログを参照してください。"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: Message to be announced during Keyboard Help
@@ -43,37 +46,45 @@ msgstr "クリップボード"
 msgid "copy as "
 msgstr "コピー形式"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "unable to copy math: see NVDA error log for details"
-msgstr ""
+msgstr "数式をコピーできません: 詳細は NVDA のログを参照してください。"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "MathCAT initialization failed: see NVDA error log for details"
-msgstr ""
+msgstr "MathCAT の初期化に失敗しました: 詳細は NVDA のログを参照してください。"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Illegal MathML found: see NVDA error log for details"
-msgstr ""
+msgstr "不正な MathML が見つかりました: 詳細は NVDA のログを参照してください。"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this message directs users to look in the log file
 msgid "Error in speaking math: see NVDA error log for details"
-msgstr ""
+msgstr "数式の読み上げのエラー: 詳細は NVDA のログを参照してください。"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: shows the version of the MathCAT rules engine, e.g. "Version 0.5.14"
 #, python-brace-format
 msgid "Version {version}"
-msgstr ""
+msgstr "バージョン {version}"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: menu item -- use the language of the voice chosen in the NVDA speech settings dialog
 #. "Auto" == "Automatic" -- other items in menu are "English (en)", etc., so this matches that style
 msgid "Use Voice's Language (Auto)"
-msgstr ""
+msgstr "音声の言語を使用 (自動)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the square root of x squared plus y squared"
 msgid ""
 "<prosody rate='XXX%'>the square root of x squared plus y squared</prosody>"
-msgstr ""
+msgstr "<prosody rate='XXX%'>x の 2 乗 プラス y の 2 乗 の平方根</prosody>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is a test string that is spoken. Only translate "the fraction with numerator"
 #. and other parts NOT inside '<.../>',
 #, python-brace-format
@@ -93,14 +104,26 @@ msgid ""
 "<break time='{pause_factor_600}ms'/>end fraction <break "
 "time='{pause_factor_150}ms'/>"
 msgstr ""
+"<prosody rate='{rate}%'>分数 分子 <break time='{pause_factor_300}ms'/> <mark "
+"name='M63i335o-4'/> <say-as interpret-as='characters'>x</say-as> の <mark "
+"name='M63i335o-5'/> <say-as interpret-as='characters'>n</say-as> 乗 <break "
+"time='{pause_factor_128}ms'/> <mark name='M63i335o-6'/> プラス <mark "
+"name='M63i335o-7'/>1 <break time='{pause_factor_300}ms'/> 分母 <mark "
+"name='M63i335o-10'/> <say-as interpret-as='characters'>x</say-as> の <mark "
+"name='M63i335o-11'/> <say-as interpret-as='characters'>n</say-as> 乗 <break "
+"time='{pause_factor_128}ms'/> <mark name='M63i335o-12'/> マイナス <mark "
+"name='M63i335o-13'/>1 <break time='{pause_factor_600}ms'/>分数終わり <break "
+"time='{pause_factor_150}ms'/>"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: title for MathCAT preferences dialog
 msgid "MathCAT Preferences"
-msgstr ""
+msgstr "MathCAT の設定"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: A heading that labels three navigation pane tab names in the MathCAT dialog
 msgid "Categories:"
-msgstr ""
+msgstr "カテゴリー:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: these are navigation pane headings for the MathCAT preferences dialog under the title "Categories"
@@ -118,9 +141,10 @@ msgstr "ナビゲーション"
 msgid "Braille"
 msgstr "点字"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this is the text label for whom to target the speech for (options are below)
 msgid "Generate speech for:"
-msgstr ""
+msgstr "読み上げの対象:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: these are the categories of impairments that MathCAT supports
@@ -148,9 +172,10 @@ msgstr "言語:"
 msgid "Decimal separator for numbers:"
 msgstr "数値の小数点記号"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: options for decimal separator -- "Auto" = automatically pick the choice based on the language
 msgid "Auto"
-msgstr ""
+msgstr "自動"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: options for decimal separator -- "Custom" = user sets it
@@ -186,30 +211,35 @@ msgstr "中間"
 msgid "Verbose"
 msgstr "詳細"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies a percentage of the normal speech rate that should be used for math
 msgid "Relative speech rate:"
-msgstr ""
+msgstr "相対的な読み上げ速度:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for slider that specifies relative factor to increase or decrease pauses in the math speech
 msgid "Pause factor:"
-msgstr ""
+msgstr "ポーズの長さ:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for check box controling a beep sound
 msgid "Make a sound when starting/ending math speech"
-msgstr ""
+msgstr "数式の読み上げの開始と終了で音を鳴らす"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify a subject area (Geometry, Calculus, ...)
 msgid "Subject area to be used when it cannot be determined automatically:"
-msgstr ""
+msgstr "自動で判定できないときに使う分野:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: a generic (non-specific) math subject area
 msgid "General"
 msgstr "一般"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how verbose/terse the speech should be
 msgid "Speech for chemical formulas:"
-msgstr ""
+msgstr "化学式の読み上げ:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: values for chemistry options with example speech in parenthesis
@@ -221,9 +251,10 @@ msgstr "スペルアウト (H 2 O)"
 msgid "Off (H sub 2 O)"
 msgstr "オフ (H sub 2 O)"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify one of three modes use to navigate math expressions
 msgid "Navigation mode to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "数式のナビゲーションを始めるときのナビゲーションモード:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: names of different modes of navigation. "Enhanced" mode understands math structure
@@ -240,35 +271,41 @@ msgstr "シンプル"
 msgid "Character"
 msgstr "文字"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the navigation mode should be preserved
 msgid "Reset navigation mode on entry to an expression"
-msgstr ""
+msgstr "数式に入るたびにナビゲーションモードを元に戻す"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether the expression is spoken or described (an overview)
 msgid "Navigation speech to use when beginning to navigate an equation:"
-msgstr ""
+msgstr "数式のナビゲーションを始めるときの読み上げ:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: "Speak" the expression after moving to it
 msgid "Speak"
 msgstr "読み上げ"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: "Describe" the expression after moving to it ("overview is a synonym")
 msgid "Describe/overview"
-msgstr ""
+msgstr "説明/概要"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether any changes to the speak vs overview reading should be ignored
 msgid "Reset navigation speech on entry to an expression"
-msgstr ""
+msgstr "数式に入るたびにナビゲーションの読み上げを元に戻す"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for checkbox that controls whether arrow keys move out of fractions, etc.,
 #. or whether you have to manually back out of the fraction, etc.
 msgid "Automatic zoom out of 2D notations"
-msgstr ""
+msgstr "2 次元の表記から自動的にズームアウト"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify whether you want a terse or verbose reading of navigation commands
 msgid "Speech amount for navigation:"
-msgstr ""
+msgstr "ナビゲーションの読み上げの詳しさ:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: label for pull down to specify how math will be copied to the clipboard
@@ -290,13 +327,15 @@ msgstr "LaTeX"
 msgid "ASCIIMath"
 msgstr "ASCIIMath"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify which braille code to use
 msgid "Braille math code for refreshable displays:"
-msgstr ""
+msgstr "点字ディスプレイ用の数式点字コード:"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: label for pull down to specify how braille dots should be modified when navigating/selecting subexprs
 msgid "Highlight with dots 7 && 8 the current nav node:"
-msgstr ""
+msgstr "現在のナビゲーション ノードを 7 && 8 の点で強調:"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: options for using dots 7 and 8:
@@ -329,29 +368,34 @@ msgstr "OK"
 msgid "Cancel"
 msgstr "キャンセル"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: dialog "apply" button
 msgid "Apply"
-msgstr ""
+msgstr "適用"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: button to reset all the preferences to their default values
 msgid "Reset to defaults"
-msgstr ""
+msgstr "既定値に戻す"
 
 # Translation copied from NVDA's own translations (nvaccess/nvda, source/locale/ja).
 #. Translators: button to bring up a help page
 msgid "Help"
 msgstr "ヘルプ"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: this show up in the NVDA preferences dialog. It opens the MathCAT preferences dialog
 msgid "&MathCAT Settings..."
-msgstr ""
+msgstr "MathCAT の設定(&M)..."
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Add-on summary, usually the user visible name of the addon.
 #. Translators: Summary for this add-on
 #. to be shown on installation and add-on information found in Add-ons Manager.
 msgid "MathCAT: speech and braille from MathML"
-msgstr ""
+msgstr "MathCAT: MathML の読み上げと点字"
 
+# Machine translation (Claude), not yet checked by a translator.
 #. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
 msgid ""
 "MathCAT is a replacement for MathPlayer which has been discontinued.\n"
@@ -369,3 +413,17 @@ msgid ""
 "ASCIIMath and LaTeX math markup.\n"
 "        Other language and braille code translations are in progress."
 msgstr ""
+"MathCAT は、開発が終了した MathPlayer の代わりとなるアドオンです。\n"
+"        読み上げと点字に対応し、MathPlayer の 3 つのナビゲーションモードにも"
+"対応しています。\n"
+"        対応言語: 中国語 (簡体字)、中国語 (繁体字)、英語、フィンランド語、\n"
+"        フランス語、ドイツ語、ギリシャ語、ハンガリー語、インドネシア語、日本"
+"語、ノルウェー語、ペルシャ語、ポーランド語、\n"
+"        ポルトガル語 (ブラジル)、ロシア語、スペイン語、スウェーデン語、ベトナ"
+"ム語。\n"
+"        対応する点字コード: Nemeth、UEB Technical、CMU (スペイン語/ポルトガル"
+"語)、\n"
+"        フランス語、ロシア語、スウェーデン語、ベトナム語の点字コード規格。\n"
+"        ASCIIMath と LaTeX の数式表記については、ドイツ/オーストリアの点字"
+"コード規格にも対応しています。\n"
+"        ほかの言語や点字コードへの翻訳も進行中です。"
