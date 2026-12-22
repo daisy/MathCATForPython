@@ -242,6 +242,22 @@ def convertSSMLTextForNVDA(text: str, language: str | None = None) -> list[str |
 class MathBrailleRegion(braille.Region):
 	"""The braille region showing the math, so that navigation can find it and update it in place."""
 
+	def __init__(self, interaction: "MathCATInteraction"):
+		"""Initialize the region.
+
+		:param interaction: The math interaction whose braille is shown; it handles the cursor routing keys.
+		"""
+		super().__init__()
+		self._interaction = interaction
+
+	def routeTo(self, braillePos: int) -> None:
+		"""Moves the math navigation to the part of the expression shown at a braille cell.
+
+		:param braillePos: The position of the cell in this region's braille cells.
+		"""
+		if braillePos < len(self.brailleToRawPos):
+			self._interaction.routeToBraillePosition(self.brailleToRawPos[braillePos])
+
 
 class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 	"""An NVDA object used to interact with MathML."""
@@ -299,7 +315,7 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 		"""Yields braille.Region objects for this MathCATInteraction object."""
 		# log.info("***MathCAT start getBrailleRegions")
 		yield braille.NVDAObjectRegion(self, appendText=" ")
-		region: braille.Region = MathBrailleRegion()
+		region: braille.Region = MathBrailleRegion(self)
 		region.focusToHardLeft = True
 		# libmathcat.SetBrailleWidth(braille.handler.displaySize)
 		try:
@@ -384,6 +400,40 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 				# log.info(f'script_navigate: reset to {_synthesizer_rate}')
 				getSynth()._set_rate(_synthesizerRate)
 
+		self._updateBraille()
+
+	def routeToBraillePosition(self, position: int) -> None:
+		"""Moves the navigation to the node shown at a position in the braille.
+
+		As when routing in text, the new position is only spoken if NVDA's "speak character when routing" option is on.
+
+		:param position: The 0-based position in the braille that MathCAT generated for the expression.
+		"""
+		try:
+			nodeId: str = libmathcat.GetNavigationNodeFromBraillePosition(position)[0]
+			# The returned offset counts braille characters (e.g., including a number sign), but navigation
+			# wants an offset into the characters of the node, so move to the entire node.
+			libmathcat.SetNavigationNode(nodeId, 0)
+			if config.conf["braille"]["speakOnRouting"]:
+				text: str = libmathcat.DoNavigateCommand("ReadCurrent")
+				speech.speak(convertSSMLTextForNVDA(text))
+		except Exception:
+			log.exception(f"MathCAT: unable to route to braille position {position}")
+			# Translators: this message directs users to look in the log file
+			speech.speakMessage(_("Error in navigating math: see NVDA error log for details"))
+			return
+		finally:
+			# try to get around espeak bug where voice slows down
+			if _synthesizerRate and getSynth().name == "espeak":
+				getSynth()._set_rate(_synthesizerRate)
+		# The user is touching the cell, so don't scroll the display out from under their finger.
+		self._updateBraille(scrollToStart=False)
+
+	def _updateBraille(self, scrollToStart: bool = True) -> None:
+		"""Updates the braille display to reflect the current navigation position.
+
+		:param scrollToStart: Whether to scroll the display to the start of the math.
+		"""
 		if not braille.handler.enabled:
 			return
 
@@ -399,12 +449,13 @@ class MathCATInteraction(mathPres.MathInteractionNVDAObject):
 				None,
 			)
 			if region is None:
-				region = MathBrailleRegion()
+				region = MathBrailleRegion(self)
 				region.focusToHardLeft = True
 				buffer.regions.append(region)
 			region.rawText = brailleChars
 			region.update()
-			buffer.focus(region)
+			if scrollToStart:
+				buffer.focus(region)
 			buffer.update()
 			braille.handler.update()
 		except Exception as e:
