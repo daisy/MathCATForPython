@@ -124,6 +124,8 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 		UserInterface.setUIValues(self)
 		# Generated Centre(wx.BOTH) centres on NVDA's hidden mainFrame (top-left).
 		self._centrePreferencesDialog()
+		# Selecting the page above can move focus into it, so start on the categories like NVDA's own settings
+		self._listBoxPreferencesTopic.SetFocus()
 
 	def _centrePreferencesDialog(self) -> None:
 		"""Centre the dialog on a visible parent, or on screen if there is none.
@@ -1008,11 +1010,37 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 	def onListBoxCategories(self, event: wx.CommandEvent) -> None:
 		"""Handles category selection changes in the preferences list box.
 
-		Updates the displayed panel in the dialog to match the newly selected category.
+		Shows the panel for the selected category. Focus stays on the category list,
+		so users can arrow through the categories and press Tab to enter a panel,
+		like in NVDA's own settings.
 
 		:param event: The event triggered by selecting a different category.
 		"""
-		self._simplebookPanelsCategories.SetSelection(self._listBoxPreferencesTopic.GetSelection())
+		self._showCategoryPanel(self._listBoxPreferencesTopic.GetSelection())
+
+	def _showCategoryPanel(self, category: int) -> None:
+		"""Shows the panel for a category without moving focus into it.
+
+		The panels are pages of a wx.Simplebook, which shows one page at a time.
+		Switching pages moves focus into the new page, which NVDA would announce.
+		Disabling the panel container while switching prevents that, since a disabled window
+		can't take focus. (Hiding it alone is not enough with the wxWidgets version NVDA 2026.3 uses.)
+
+		:param category: Index of the category whose panel should be shown.
+		"""
+		panels: wx.Simplebook = self._simplebookPanelsCategories
+		if panels.GetSelection() == category:
+			return
+		self.Freeze()  # avoid flicker while the panels are hidden
+		try:
+			panels.Disable()
+			panels.Hide()
+			panels.SetSelection(category)
+		finally:
+			panels.Show()
+			panels.Enable()
+			self.Layout()
+			self.Thaw()
 
 	def onLanguage(self, event: wx.CommandEvent) -> None:
 		"""Handles the event when the user changes the selected language.
@@ -1056,10 +1084,10 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 				if newCategory == 3:
 					newCategory = 0
 				self._listBoxPreferencesTopic.SetSelection(newCategory)
+				# set the focus into the category list box first, so it isn't in the page being hidden
+				self._listBoxPreferencesTopic.SetFocus()
 				# update the ui to show the new page
 				UserInterface.onListBoxCategories(self, event)
-				# set the focus into the category list box
-				self._listBoxPreferencesTopic.SetFocus()
 				# jump out so the tab key is not processed
 				return
 			if event.GetModifiers() == wx.MOD_CONTROL | wx.MOD_SHIFT:
@@ -1068,10 +1096,10 @@ class UserInterface(MathCATgui.MathCATPreferencesDialog):
 				if newCategory == -1:
 					newCategory = 2
 				self._listBoxPreferencesTopic.SetSelection(newCategory)
+				# set the focus into the category list box first, so it isn't in the page being hidden
+				self._listBoxPreferencesTopic.SetFocus()
 				# update the ui to show the new page
 				UserInterface.onListBoxCategories(self, event)
-				# update the ui to show the new page
-				self._listBoxPreferencesTopic.SetFocus()
 				# jump out so the tab key is not processed
 				return
 			if event.GetModifiers() == wx.MOD_NONE and (
