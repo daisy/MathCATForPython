@@ -504,6 +504,8 @@ jobs:
     # The action above generates the release body from the commit log and has no input for notes.
     # If this branch has release notes (RELEASE_NOTES-<version>.md), put them at the top of the body.
     # When there are several (e.g. a beta's notes carried into an rc), use the highest version.
+    # On main, the notes have a line that starts with "<!-- MATHCAT-NOTES". It is replaced by the notes that MathCAT
+    # updates after each merge: main.md on its branch "release-notes".
     - name: Add release notes to the release
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -515,6 +517,22 @@ jobs:
         if [ -z "$notes_file" ] || [ ! -f "$notes_file" ]; then
           echo "No RELEASE_NOTES-*.md found; leaving the generated release body as is"
           exit 0
+        fi
+        if grep -q '^<!-- MATHCAT-NOTES' "$notes_file"; then
+          for try in 1 2 3; do
+            gh api 'repos/daisy/MathCAT/contents/main.md?ref=release-notes' \
+              -H 'Accept: application/vnd.github.raw' > mathcat-notes.md && break
+            : > mathcat-notes.md
+            sleep 10
+          done
+          if [ -s mathcat-notes.md ]; then
+            # Remove the pull request numbers (they would link to this repo) and the list of the ones that are done.
+            sed -i -E -e 's/ \(#[0-9]+(, #[0-9]+)*\)$//' -e '/^<!-- /d' mathcat-notes.md
+          else
+            echo "::warning::Can't get MathCAT's release notes; linking to them instead"
+            echo "See [what's new in MathCAT](https://github.com/daisy/MathCAT/blob/release-notes/main.md)." > mathcat-notes.md
+          fi
+          sed -i -e '/^<!-- MATHCAT-NOTES/{r mathcat-notes.md' -e 'd}' "$notes_file"
         fi
         echo "Adding release notes from $notes_file to release $RELEASE_TAG"
         existing=$(gh release view "$RELEASE_TAG" --json body --jq .body)
