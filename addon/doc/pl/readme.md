@@ -64,7 +64,7 @@ Oto zmiany od wersji 0.7.7.
   * Brajl matematyczny jest aktualizowany w miejscu
   * Wydany w kanale **beta** NVDA
 * **Niezawodność**
-  * Bardzo duże lub głęboko zagnieżdżone wyrażenia nie mogą już zawiesić MathCAT
+  * Bardzo duże lub głęboko zagnieżdżone wyrażenia nie mogą już zawiesić MathCAT ani spowodować jego awarii
 
 Wszystkie szczegóły tej i wcześniejszych wersji znajdziesz w [angielskim dzienniku zmian](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

@@ -64,7 +64,7 @@ Nämä ovat muutokset version 0.7.7 jälkeen.
   * Matematiikan pistekirjoitus päivitetään paikallaan
   * Julkaistu NVDA:n **beta**-kanavalla
 * **Luotettavuus**
-  * Hyvin suuri tai syvälle sisäkkäinen matematiikka ei enää voi jumittaa MathCATia
+  * Hyvin suuri tai syvälle sisäkkäinen matematiikka ei enää voi jumittaa eikä kaataa MathCATia
 
 Kaikki tämän ja aiempien versioiden yksityiskohdat ovat [englanninkielisessä muutoslokissa](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

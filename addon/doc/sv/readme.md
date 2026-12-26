@@ -64,7 +64,7 @@ Det här är ändringarna sedan version 0.7.7.
   * Matematiken i punktskrift uppdateras på plats
   * Publicerat i NVDA:s **beta**-kanal
 * **Tillförlitlighet**
-  * Mycket stor eller djupt nästlad matematik kan inte längre få MathCAT att hänga sig
+  * Mycket stor eller djupt nästlad matematik kan inte längre få MathCAT att hänga sig eller krascha
 
 Alla detaljer om den här och tidigare versioner finns i den [engelska ändringsloggen](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

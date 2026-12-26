@@ -64,7 +64,7 @@ Berikut perubahan sejak versi 0.7.7.
   * Braille matematika diperbarui di tempat
   * Dirilis di kanal **beta** NVDA
 * **Keandalan**
-  * Matematika yang sangat besar atau sangat bersarang tidak lagi dapat membuat MathCAT macet
+  * Matematika yang sangat besar atau sangat bersarang tidak lagi dapat membuat MathCAT macet atau berhenti tiba-tiba
 
 Untuk semua detail versi ini dan versi sebelumnya, lihat [catatan pembaruan dalam bahasa Inggris](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

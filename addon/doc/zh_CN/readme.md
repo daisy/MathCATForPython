@@ -64,7 +64,7 @@ MathCAT 有许多控制语音、导航和盲文的设置选项。
   * 数学盲文在原位置更新
   * 在 NVDA 的 **beta** 频道发布
 * **可靠性**
-  * 非常大或嵌套很深的数学内容不会再让 MathCAT 卡住
+  * 非常大或嵌套很深的数学内容不会再让 MathCAT 卡住或崩溃
 
 有关此版本及早期版本的全部细节，请参阅[英文更新日志](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log)。
 

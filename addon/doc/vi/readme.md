@@ -64,7 +64,7 @@ Ai KHÔNG nên dùng MathCAT:
   * Chữ nổi toán học được cập nhật ngay tại chỗ
   * Được phát hành trên kênh **beta** của NVDA
 * **Độ tin cậy**
-  * Công thức rất lớn hoặc lồng nhau rất sâu không còn làm MathCAT bị treo
+  * Công thức rất lớn hoặc lồng nhau rất sâu không còn làm MathCAT bị treo hoặc gặp sự cố
 
 Để xem toàn bộ chi tiết của phiên bản này và các phiên bản trước, xem [nhật ký cập nhật bằng tiếng Anh](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

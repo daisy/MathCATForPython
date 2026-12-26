@@ -64,7 +64,7 @@ Estas são as mudanças desde a versão 0.7.7.
   * O braile matemático é atualizado no próprio lugar
   * Publicado no canal **beta** do NVDA
 * **Confiabilidade**
-  * Expressões matemáticas muito grandes ou muito aninhadas não podem mais travar o MathCAT
+  * Expressões matemáticas muito grandes ou muito aninhadas não podem mais travar o MathCAT nem fazê-lo fechar inesperadamente
 
 Para todos os detalhes desta versão e das anteriores, consulte o [histórico de atualizações em inglês](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 
