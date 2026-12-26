@@ -64,7 +64,7 @@ Bunlar 0.7.7 sürümünden bu yana yapılan değişikliklerdir.
   * Matematik braille'i yerinde güncellenir
   * NVDA'nın **beta** kanalında yayınlandı
 * **Güvenilirlik**
-  * Çok büyük veya çok iç içe geçmiş matematik artık MathCAT'i kilitleyemez
+  * Çok büyük veya çok iç içe geçmiş matematik artık MathCAT'i kilitleyemez veya çökertemez
 
 Bu ve önceki sürümlerin tüm ayrıntıları için [İngilizce güncelleme günlüğüne](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log) bakın.
 

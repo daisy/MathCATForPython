@@ -64,7 +64,7 @@ MathCAT 有許多控制語音、導覽和點字的設定選項。
   * 數學點字在原位置更新
   * 在 NVDA 的 **beta** 頻道發行
 * **可靠性**
-  * 非常大或巢狀很深的數學內容不會再讓 MathCAT 卡住
+  * 非常大或巢狀很深的數學內容不會再讓 MathCAT 卡住或當掉
 
 關於此版本及先前版本的所有細節，請參閱[英文更新記錄](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log)。
 

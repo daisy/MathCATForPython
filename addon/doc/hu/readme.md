@@ -64,7 +64,7 @@ Ezek a 0.7.7-es verzió óta történt változások.
   * A matematikai Braille helyben frissül
   * Az NVDA **béta** csatornáján jelent meg
 * **Megbízhatóság**
-  * A nagyon nagy vagy mélyen egymásba ágyazott matematikai tartalom már nem tudja lefagyasztani a MathCAT-et
+  * A nagyon nagy vagy mélyen egymásba ágyazott matematikai tartalom már nem tudja lefagyasztani vagy összeomlasztani a MathCAT-et
 
 Ennek és a korábbi verzióknak minden részlete az [angol nyelvű változásnaplóban](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log) található.
 

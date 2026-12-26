@@ -64,7 +64,7 @@ Dies sind die Änderungen seit Version 0.7.7.
   * Die Mathematik in Braille wird an Ort und Stelle aktualisiert
   * Veröffentlicht im **Beta**-Kanal von NVDA
 * **Zuverlässigkeit**
-  * Sehr große oder tief verschachtelte Mathematik kann MathCAT nicht mehr zum Hängen bringen
+  * Sehr große oder tief verschachtelte Mathematik kann MathCAT nicht mehr zum Hängen oder Abstürzen bringen
 
 Alle Einzelheiten zu dieser und früheren Versionen finden Sie im [englischen Änderungsprotokoll](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 

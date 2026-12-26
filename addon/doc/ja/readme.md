@@ -64,7 +64,7 @@ MathCAT を使わないほうがよい人:
   * 数式の点字はその場で更新
   * NVDA の**ベータ** チャンネルで公開
 * **安定性**
-  * 非常に大きい数式や深く入れ子になった数式で MathCAT が止まることがなくなりました
+  * 非常に大きい数式や深く入れ子になった数式で MathCAT が止まったり異常終了したりすることがなくなりました
 
 このバージョンと以前のバージョンの詳細については、[英語の更新履歴](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log)を参照してください。
 

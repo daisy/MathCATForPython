@@ -64,7 +64,7 @@ Dette er endringene siden versjon 0.7.7.
   * Matematikken i punktskrift oppdateres på stedet
   * Utgitt i NVDAs **beta**-kanal
 * **Pålitelighet**
-  * Svært stor eller dypt nøstet matematikk kan ikke lenger få MathCAT til å henge
+  * Svært stor eller dypt nøstet matematikk kan ikke lenger få MathCAT til å henge eller krasje
 
 Alle detaljer om denne og tidligere versjoner finner du i den [engelske endringsloggen](https://github.com/daisy/MathCATForPython/blob/main/readme.md#mathcat-update-log).
 
