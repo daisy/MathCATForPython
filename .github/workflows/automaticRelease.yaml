@@ -6,7 +6,73 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Publishing replaces the rolling release for the branch, so only the newest run for a branch should get there.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_NET_RETRY: 10
+
 jobs:
+  # Look up MathCAT once so that every job builds the same commit, and network problems are retried in one place.
+  mathcat-source:
+    name: Find matching MathCAT commit
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+      - name: Resolve MathCAT commit and version (matching branch, or the latest tag)
+        id: resolve
+        shell: bash
+        run: |
+          # Prints the commit for a MathCAT ref (nothing if there is no such ref).
+          # Only exit code 2 means "no such ref"; anything else is a network/server error, so retry.
+          ref_sha() {
+            local out rc attempt
+            for attempt in 1 2 3 4 5 6; do
+              rc=0
+              out=$(git ls-remote --exit-code https://github.com/NSoiffer/MathCAT "$1") || rc=$?
+              if [ "$rc" -eq 0 ]; then echo "${out%%[[:space:]]*}"; return 0; fi
+              if [ "$rc" -eq 2 ]; then return 0; fi
+              echo "git ls-remote failed (exit code $rc), attempt $attempt" >&2
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
+          # Pull requests use the name of the branch they come from
+          REF="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+          echo "Detected ref: $REF"
+          SOURCE="branch $REF"
+          SHA=$(ref_sha "refs/heads/$REF")
+          if [ -z "$SHA" ]; then
+            echo "No matching branch in MathCAT; falling back to latest tag"
+            SOURCE="tag latest"
+            # MathCAT's builds delete and recreate this tag, so it can be missing for a moment
+            for attempt in 1 2 3 4 5 6; do
+              SHA=$(ref_sha refs/tags/latest)
+              if [ -n "$SHA" ]; then break; fi
+              echo "MathCAT has no latest tag, attempt $attempt"
+              sleep 10
+            done
+          fi
+          if [ -z "$SHA" ]; then
+            echo "::error::Failed to find MathCAT $SOURCE"
+            exit 1
+          fi
+          # raw.githubusercontent.com returns an occasional 503
+          CARGO_TOML=$(curl -fsSL --retry 8 --retry-all-errors --retry-max-time 300 \
+            "https://raw.githubusercontent.com/NSoiffer/MathCAT/${SHA}/Cargo.toml")
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' <<< "$CARGO_TOML" | head -n1)
+          if [ -z "$VERSION" ]; then
+            echo "::error::Failed to read MathCAT version from $SOURCE"
+            exit 1
+          fi
+          echo "Using MathCAT $SOURCE at $SHA (version $VERSION)"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
   l10n:
     name: l10n
     if: github.ref == 'refs/heads/main'
@@ -29,35 +95,16 @@ jobs:
 
   zip-rules:
     name: zip up the rules directory
+    needs: mathcat-source
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Resolve MathCAT source ref
-        id: mathcat-source
-        shell: bash
-        run: |
-          # Determine branch/ref for PRs and pushes
-          if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-            REF="$GITHUB_HEAD_REF"
-          else
-            REF="${GITHUB_REF#refs/heads/}"
-          fi
-          echo "Detected ref: $REF"
-          REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-          if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-            echo "Using MathCAT branch $REF"
-            echo "ref=$REF" >> "$GITHUB_OUTPUT"
-          else
-            echo "No matching branch in MathCAT; falling back to latest tag"
-            echo "ref=latest" >> "$GITHUB_OUTPUT"
-          fi
       - name: Checkout matching MathCAT source
         uses: actions/checkout@v7
         with:
           repository: NSoiffer/MathCAT
-          ref: ${{ steps.mathcat-source.outputs.ref }}
+          ref: ${{ needs.mathcat-source.outputs.sha }}
           path: MathCAT
       - name: Create Rules.zip and Rules-minimized.zip
         run: |
@@ -80,44 +127,24 @@ jobs:
 
   rust-32:
     name: Build 32 bit windows pyd file
+    needs: mathcat-source
     runs-on: windows-latest  # needs to run on windows because of bzip2
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Use matching MathCAT branch if available (fallback to latest)
+      - name: Use matching MathCAT commit
         shell: bash
+        env:
+          MATHCAT_SHA: ${{ needs.mathcat-source.outputs.sha }}
+          MATHCAT_VERSION: ${{ needs.mathcat-source.outputs.version }}
         run: |
-          if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-            REF="$GITHUB_HEAD_REF"
-          else
-            REF="${GITHUB_REF#refs/heads/}"
-          fi
-          echo "Detected ref: $REF"
-          REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-          if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-            echo "Using MathCAT branch $REF"
-            # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
-            sed -i.bak \
-              -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\", features = [\"include-zip\"] }|" \
-              -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\" }|" \
-              Cargo.toml
-          else
-            echo "No matching branch in MathCAT; falling back to latest tag"
-            VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/latest/Cargo.toml \
-              | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-            if [ -z "$VERSION" ]; then
-              echo "Failed to read MathCAT version from latest tag" >&2
-              exit 1
-            fi
-            echo "Syncing package version to MathCAT $VERSION"
-            sed -i.bak \
-              -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$VERSION\"/;}" \
-              -e 's|^mathcat = {.*features = \["include-zip"\].*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest", features = ["include-zip"] }|' \
-              -e '/features = \["include-zip"\]/!s|^mathcat = {.*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest" }|' \
-              Cargo.toml
-            rm -f Cargo.toml.bak
-          fi
+          # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
+          sed -i.bak \
+            -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$MATHCAT_VERSION\"/;}" \
+            -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\", features = [\"include-zip\"] }|" \
+            -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\" }|" \
+            Cargo.toml
+          rm -f Cargo.toml.bak
           echo "--- Cargo.toml after sync ---"
           cat Cargo.toml
       - name: Set up Python
@@ -153,44 +180,24 @@ jobs:
 
   rust-64:
     name: Build 64 bit windows pyd file
+    needs: mathcat-source
     runs-on: windows-latest  # needs to run on windows because of bzip2
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Use matching MathCAT branch if available (fallback to latest)
+      - name: Use matching MathCAT commit
         shell: bash
+        env:
+          MATHCAT_SHA: ${{ needs.mathcat-source.outputs.sha }}
+          MATHCAT_VERSION: ${{ needs.mathcat-source.outputs.version }}
         run: |
-          if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-            REF="$GITHUB_HEAD_REF"
-          else
-            REF="${GITHUB_REF#refs/heads/}"
-          fi
-          echo "Detected ref: $REF"
-          REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-          if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-            echo "Using MathCAT branch $REF"
-            # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
-            sed -i.bak \
-              -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\", features = [\"include-zip\"] }|" \
-              -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\" }|" \
-              Cargo.toml
-          else
-            echo "No matching branch in MathCAT; falling back to latest tag"
-            VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/latest/Cargo.toml \
-              | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-            if [ -z "$VERSION" ]; then
-              echo "Failed to read MathCAT version from latest tag" >&2
-              exit 1
-            fi
-            echo "Syncing package version to MathCAT $VERSION"
-            sed -i.bak \
-              -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$VERSION\"/;}" \
-              -e 's|^mathcat = {.*features = \["include-zip"\].*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest", features = ["include-zip"] }|' \
-              -e '/features = \["include-zip"\]/!s|^mathcat = {.*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest" }|' \
-              Cargo.toml
-            rm -f Cargo.toml.bak
-          fi
+          # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
+          sed -i.bak \
+            -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$MATHCAT_VERSION\"/;}" \
+            -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\", features = [\"include-zip\"] }|" \
+            -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\" }|" \
+            Cargo.toml
+          rm -f Cargo.toml.bak
           echo "--- Cargo.toml after sync ---"
           cat Cargo.toml
       - name: Set up Python
@@ -226,51 +233,24 @@ jobs:
 
   linux-64:
     name: Build linux pyd file (64-bit intel)
+    needs: mathcat-source
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Use matching MathCAT branch if available (fallback to latest)
+      - name: Use matching MathCAT commit
         shell: bash
+        env:
+          MATHCAT_SHA: ${{ needs.mathcat-source.outputs.sha }}
+          MATHCAT_VERSION: ${{ needs.mathcat-source.outputs.version }}
         run: |
-          if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-            REF="$GITHUB_HEAD_REF"
-          else
-            REF="${GITHUB_REF#refs/heads/}"
-          fi
-          echo "Detected ref: $REF"
-          REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-          if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-            echo "Using MathCAT branch $REF"
-            VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/$REF/Cargo.toml \
-              | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-            if [ -z "$VERSION" ]; then
-              echo "Failed to read MathCAT version from branch $REF" >&2
-              exit 1
-            fi
-            # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
-            sed -i.bak \
-              -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$VERSION\"/;}" \
-              -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\", features = [\"include-zip\"] }|" \
-              -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", branch = \"$REF\" }|" \
-              Cargo.toml
-          else
-            echo "No matching branch in MathCAT; falling back to latest tag"
-            VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/latest/Cargo.toml \
-              | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-            if [ -z "$VERSION" ]; then
-              echo "Failed to read MathCAT version from latest tag" >&2
-              exit 1
-            fi
-            echo "Syncing package version to MathCAT $VERSION"
-            sed -i.bak \
-              -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$VERSION\"/;}" \
-              -e 's|^mathcat = {.*features = \["include-zip"\].*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest", features = ["include-zip"] }|' \
-              -e '/features = \["include-zip"\]/!s|^mathcat = {.*}|mathcat = { git = "https://github.com/NSoiffer/MathCAT", tag = "latest" }|' \
-              Cargo.toml
-            rm -f Cargo.toml.bak
-          fi
+          # Rewrite any active mathcat dep (version=, path=, or prior git=); features line first
+          sed -i.bak \
+            -e "/^\[package\]/,/^\[/{s/^version = \".*\"/version = \"$MATHCAT_VERSION\"/;}" \
+            -e "s|^mathcat = {.*features = \[\"include-zip\"\].*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\", features = [\"include-zip\"] }|" \
+            -e "/features = \[\"include-zip\"\]/!s|^mathcat = {.*}|mathcat = { git = \"https://github.com/NSoiffer/MathCAT\", rev = \"$MATHCAT_SHA\" }|" \
+            Cargo.toml
+          rm -f Cargo.toml.bak
           echo "--- Cargo.toml after sync ---"
           cat Cargo.toml
       - name: Set up Python
@@ -317,7 +297,7 @@ jobs:
       startsWith(github.ref, 'refs/heads/beta-') ||
       startsWith(github.ref, 'refs/heads/rc-'))
     continue-on-error: false
-    needs: [l10n, zip-rules, rust-32, rust-64]
+    needs: [mathcat-source, l10n, zip-rules, rust-32, rust-64]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
@@ -360,6 +340,8 @@ jobs:
         sudo apt install gettext
     - name: Sync addon version from MathCAT (prefer matching branch; not on beta-*/rc-* branches)
       shell: bash
+      env:
+        MATHCAT_VERSION: ${{ needs.mathcat-source.outputs.version }}
       run: |
         # NVDA's add-on store needs a plain major.minor.patch version that is new for each release,
         # so beta-* and rc-* branches keep the addon_version and addon_updateChannel set in buildVars.py
@@ -371,30 +353,8 @@ jobs:
             exit 0
             ;;
         esac
-        if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-          REF="$GITHUB_HEAD_REF"
-        else
-          REF="${GITHUB_REF#refs/heads/}"
-        fi
-        echo "Detected ref: $REF"
-        REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-        if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-          echo "Using MathCAT branch $REF to get version"
-          VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/$REF/Cargo.toml \
-            | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-        else
-          echo "No matching branch in MathCAT; using latest tag"
-          VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/latest/Cargo.toml \
-            | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-        fi
-
-        if [ -z "$VERSION" ]; then
-          echo "Failed to read MathCAT version" >&2
-          exit 1
-        fi
-        echo "Syncing addon_version to MathCAT $VERSION"
-        sed -i "s/\"addon_version\": \"[^\"]*\"/\"addon_version\": \"$VERSION\"/" buildVars.py
+        echo "Syncing addon_version to MathCAT $MATHCAT_VERSION"
+        sed -i "s/\"addon_version\": \"[^\"]*\"/\"addon_version\": \"$MATHCAT_VERSION\"/" buildVars.py
     - name: Run scons to build .addon file
       run: |
           scons
@@ -424,7 +384,7 @@ jobs:
       startsWith(github.ref, 'refs/heads/beta-') ||
       startsWith(github.ref, 'refs/heads/rc-'))
     continue-on-error: false
-    needs: [zip-rules, rust-32, rust-64, linux-64, build-addon]
+    needs: [mathcat-source, zip-rules, rust-32, rust-64, linux-64, build-addon]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
@@ -462,32 +422,6 @@ jobs:
         mkdir -p store-json
         mv release-addon/*.json store-json/ 2>/dev/null || true
         ls -l *.nvda-addon store-json
-    - name: Get MathCAT version for release title
-      id: mathcat-version
-      shell: bash
-      run: |
-        if [ -n "${GITHUB_HEAD_REF:-}" ]; then
-          REF="$GITHUB_HEAD_REF"
-        else
-          REF="${GITHUB_REF#refs/heads/}"
-        fi
-        echo "Detected ref: $REF"
-        REMOTE=https://github.com/NSoiffer/MathCAT.git
-
-        if git ls-remote --heads "$REMOTE" "$REF" | grep -q "refs/heads/$REF"; then
-          echo "Using MathCAT branch $REF to get version"
-          VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/$REF/Cargo.toml \
-            | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-        else
-          echo "No matching branch in MathCAT; using latest tag"
-          VERSION=$(curl -fsSL https://raw.githubusercontent.com/NSoiffer/MathCAT/latest/Cargo.toml \
-            | sed -n 's/^version = "\(.*\)"/\1/p' | head -n1)
-        fi
-        if [ -z "$VERSION" ]; then
-          echo "Failed to read MathCAT version" >&2
-          exit 1
-        fi
-        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
     - name: Get MathCAT build date and time
       id: mathcat-build-time
       env:
@@ -529,7 +463,7 @@ jobs:
         repo_token: ${{ secrets.GITHUB_TOKEN }}
         automatic_release_tag: ${{ steps.set-release-tag.outputs.tag }}
         prerelease: true
-        title: ${{ steps.set-release-tag.outputs.kind }} (MathCAT ${{ steps.mathcat-version.outputs.version }}, built ${{ steps.mathcat-build-time.outputs.build-time }})
+        title: ${{ steps.set-release-tag.outputs.kind }} (MathCAT ${{ needs.mathcat-source.outputs.version }}, built ${{ steps.mathcat-build-time.outputs.build-time }})
         files: |
           *.nvda-addon
           store-json/*.json
