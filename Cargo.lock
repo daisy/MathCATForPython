@@ -492,7 +492,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 [[package]]
 name = "mathcat"
 version = "0.8.0-alpha.1"
-source = "git+https://github.com/daisy/MathCAT?branch=main#21e50122ffa3444951c397cca72b4a2296088e17"
+source = "git+https://github.com/daisy/MathCAT?branch=main#2421e2404cbcbcdcc0a87a29f7fdce9d0f10c20c"
 dependencies = [
  "anyhow",
  "bitflags 2.13.1",
