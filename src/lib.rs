@@ -188,6 +188,25 @@ pub fn GetNavigationHighlightIds(_py: Python) -> PyResult<(Vec<String>, usize)> 
     return convert_error( get_navigation_highlight_ids() );
 }
 
+#[pyfunction]
+/// Move navigation to the node with the given id (MathML set by [`SetMathML`]).
+/// `offset` is 0 for the entire node. For a leaf, it can be a character in it (starting at 1), and for a node that
+/// intent made, it is the offset [`GetNavigationMathMLId`] returned for that node.
+///
+/// Nothing is returned; use [`DoNavigateCommand`] with "ReadCurrent" to get the speech for the node.
+pub fn SetNavigationNode(_py: Python, id: String, offset: usize) -> PyResult<()> {
+    return convert_error( set_navigation_node(id, offset) );
+}
+
+#[pyfunction]
+/// Return the id of the smallest MathML node whose braille includes the given position, along with an offset into that node.
+/// `position` is a 0-based character position in the braille for the entire expression (see [`GetBraille`]).
+///
+/// Note: for a leaf node, the offset is in braille characters, not in the characters of the leaf.
+pub fn GetNavigationNodeFromBraillePosition(_py: Python, position: usize) -> PyResult<(String, usize)> {
+    return convert_error( get_navigation_node_from_braille_position(position) );
+}
+
 #[pymodule]
 fn libmathcat_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(SetRulesDir, m)?)?;
@@ -206,6 +225,8 @@ fn libmathcat_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(GetNavigationMathMLId, m)?)?;
     m.add_function(wrap_pyfunction!(GetNavigationMathML, m)?)?;
     m.add_function(wrap_pyfunction!(GetNavigationHighlightIds, m)?)?;
+    m.add_function(wrap_pyfunction!(SetNavigationNode, m)?)?;
+    m.add_function(wrap_pyfunction!(GetNavigationNodeFromBraillePosition, m)?)?;
 
     return Ok( () );
 }
